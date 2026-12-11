@@ -291,7 +291,7 @@
                                         </button>
                                     </div>
                                     <p id="sync-status-msg" class="text-[11px] text-slate-500 mt-1.5">
-                                        Вставьте Web App URL из вкладки «Авто-скрипт Таблицы» для автоматического чтения листов из вашей таблицы.
+                                        Вставьте Web App URL из вкладки «Авто-скрипт Таблицы» или откройте доступ к таблице по ссылке для чтения через CSV.
                                     </p>
                                 </div>
 
@@ -743,73 +743,247 @@ function buildSalarySummary_() {
             return ['дата', 'date', 'итого', 'всего', 'total', 'сумма', 'месяц', 'год', 'брутто', 'нетто'].includes(l);
         }
 
-        function importFromPastedText() {
-            const raw = document.getElementById('quick-paste-textarea')?.value || '';
-            const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-            const parsedItems = [];
+        // Парсер строки CSV с учётом кавычек и запятых/точек с запятой
+        function parseCsvLine(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        cur += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if ((ch === ',' || ch === ';') && !inQuotes) {
+                    result.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            result.push(cur.trim());
+            return result;
+        }
 
-            lines.forEach((line, i) => {
-                const parts = line.split(/\t|;|,(?=\s*\d)/).map(p => p.trim()).filter(Boolean);
-                if (parts.length >= 2) {
-                    const label = parts[0];
-                    if (isHeaderOrSummaryLabel(label)) return;
-                    const val = parseFloat(parts[parts.length - 1].replace(/\s|€/g, '').replace(',', '.'));
-                    if (label && Number.isFinite(val) && val >= 0) {
-                        parsedItems.push({
-                            id: 'imp_' + Date.now() + '_' + i,
-                            label,
-                            ...parsePeriodFromLabel(label),
-                            bruto: round2(val)
-                        });
+        // Извлечение чисел из строки CSV/таблицы
+        function extractItemsFromCsvText(csvText) {
+            const lines = String(csvText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const items = [];
+            lines.forEach((line, idx) => {
+                const cols = parseCsvLine(line);
+                if (cols.length < 2) return;
+                const label = cols[0];
+                if (isHeaderOrSummaryLabel(label)) return;
+
+                // Ищем числовое значение в столбцах справа налево (обычно сумма стоит ближе к концу строки)
+                let foundNum = null;
+                for (let c = cols.length - 1; c >= 1; c--) {
+                    const cleaned = String(cols[c] || '')
+                        .replace(/\s|€|EUR/gi, '')
+                        .replace(',', '.');
+                    const n = parseFloat(cleaned);
+                    if (Number.isFinite(n) && n > 0) {
+                        foundNum = round2(n);
+                        break;
                     }
                 }
+
+                if (label && foundNum !== null) {
+                    items.push({
+                        id: 'csv_' + idx + '_' + Date.now(),
+                        label,
+                        ...parsePeriodFromLabel(label),
+                        bruto: foundNum
+                    });
+                }
             });
+            return items;
+        }
+
+        // Преобразование обычной ссылки Google Таблицы в URL экспорта CSV
+        function buildCsvExportUrl(rawUrl) {
+            const matchId = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            if (!matchId) return null;
+            const sheetId = matchId[1];
+            const gidMatch = rawUrl.match(/[#&?]gid=(\d+)/);
+            const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
+            return `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gidParam}`;
+        }
+
+        function setSyncStatusText(text, isError = false) {
+            const el = document.getElementById('sync-status-msg');
+            if (!el) return;
+            el.textContent = text;
+            el.className = isError
+                ? 'text-[11px] text-amber-700 font-medium mt-1.5'
+                : 'text-[11px] text-slate-600 mt-1.5';
+        }
+
+        // Загрузка данных из Google Apps Script Web App через JSONP (обходит ограничения CORS в браузере)
+        function fetchJsonpSheetData(webAppUrl, timeoutMs = 6000) {
+            return new Promise((resolve, reject) => {
+                if (!/script\.google\.com\/macros\/s\//i.test(webAppUrl)) {
+                    reject(new Error('Not an Apps Script Web App URL'));
+                    return;
+                }
+                const cbName = 'sheetSalaryJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+                const sep = webAppUrl.includes('?') ? '&' : '?';
+                const script = document.createElement('script');
+                let finished = false;
+
+                const cleanup = () => {
+                    finished = true;
+                    clearTimeout(timer);
+                    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+                    if (script.parentNode) script.parentNode.removeChild(script);
+                };
+
+                const timer = setTimeout(() => {
+                    if (!finished) {
+                        cleanup();
+                        reject(new Error('JSONP timeout'));
+                    }
+                }, timeoutMs);
+
+                window[cbName] = (payload) => {
+                    if (finished) return;
+                    cleanup();
+                    resolve(payload);
+                };
+
+                script.src = `${webAppUrl}${sep}callback=${encodeURIComponent(cbName)}`;
+                script.async = true;
+                script.onerror = () => {
+                    if (!finished) {
+                        cleanup();
+                        reject(new Error('JSONP load error'));
+                    }
+                };
+                document.body.appendChild(script);
+            });
+        }
+
+        // Нормализация массива записей из ответа Web App или CSV
+        function applyImportedMonths(arr, manualTrigger, sourceLabel) {
+            const valid = (Array.isArray(arr) ? arr : [])
+                .filter(row => !isHeaderOrSummaryLabel(row.label || row.name || ''))
+                .map((row, idx) => {
+                    const label = String(row.label || row.name || `Лист ${idx + 1}`);
+                    const p = parsePeriodFromLabel(label);
+                    const rawBruto = parseFloat(String(row.bruto ?? row.salary ?? row.amount ?? 0).replace(/\s|€|EUR/gi, '').replace(',', '.'));
+                    return {
+                        id: row.id || 's_' + idx,
+                        label,
+                        year: Number(row.year) || p.year,
+                        monthNum: Number(row.monthNum) || p.monthNum,
+                        monthName: row.monthName || p.monthName,
+                        bruto: Number.isFinite(rawBruto) ? round2(rawBruto) : 0
+                    };
+                })
+                .filter(item => item.bruto > 0 || !isHeaderOrSummaryLabel(item.label));
+
+            if (valid.length === 0) return false;
+
+            sheetMonthsData = valid;
+            renderSheetMonthsDropdown();
+            const nonZero = valid.filter(x => x.bruto > 0);
+            const targetItem = nonZero.length > 0 ? nonZero[nonZero.length - 1] : valid[valid.length - 1];
+            selectSheetMonth(targetItem.id, !manualTrigger);
+            setSyncStatusText(`Загружено записей (${sourceLabel}): ${valid.length}. Выбран «${targetItem.label}».`);
+            if (manualTrigger) showToast('Данные зарплаты загружены из таблицы');
+            return true;
+        }
+
+        function importFromPastedText() {
+            const raw = document.getElementById('quick-paste-textarea')?.value || '';
+            const parsedItems = extractItemsFromCsvText(raw);
 
             if (parsedItems.length > 0) {
                 sheetMonthsData = parsedItems;
                 renderSheetMonthsDropdown();
                 selectSheetMonth(parsedItems[parsedItems.length - 1].id, false);
+                setSyncStatusText(`Применено строк из текста: ${parsedItems.length}.`);
                 showToast('Строки применены');
             } else {
+                setSyncStatusText('Не найдено корректных строк формата «Месяц — Сумма» в вставленном тексте.', true);
                 showToast('Не найдено строк формата «Месяц — Сумма»');
             }
         }
 
         async function syncFromGoogleSheetUrl(manualTrigger = false) {
             const rawUrl = (document.getElementById('sheet-url-input')?.value || '').trim();
-            if (!rawUrl) return;
-            try {
-                const resp = await fetch(rawUrl);
-                if (!resp.ok) throw new Error('HTTP');
-                const contentType = resp.headers.get('content-type') || '';
-                if (contentType.includes('application/json')) {
-                    const data = await resp.json();
-                    const arr = Array.isArray(data) ? data : (data.months || []);
-                    const valid = arr
-                        .filter(row => !isHeaderOrSummaryLabel(row.label || row.name || ''))
-                        .map((row, idx) => {
-                            const label = String(row.label || row.name || `Лист ${idx + 1}`);
-                            const p = parsePeriodFromLabel(label);
-                            return {
-                                id: row.id || 's_' + idx,
-                                label,
-                                year: Number(row.year) || p.year,
-                                monthNum: Number(row.monthNum) || p.monthNum,
-                                monthName: row.monthName || p.monthName,
-                                bruto: parseFloat(String(row.bruto || 0).replace(',', '.')) || 0
-                            };
-                        });
-                    if (valid.length > 0) {
-                        sheetMonthsData = valid;
-                        renderSheetMonthsDropdown();
-                        selectSheetMonth(valid[valid.length - 1].id, !manualTrigger);
-                        if (manualTrigger) showToast('Данные загружены из таблицы');
-                    }
-                } else if (manualTrigger) {
-                    showToast('Подключите Web App URL из вкладки «Авто-скрипт Таблицы»');
+            if (!rawUrl) {
+                setSyncStatusText('Укажите Web App URL или ссылку на Google Таблицу.', true);
+                return;
+            }
+
+            let loaded = false;
+
+            // 1. Сначала пробуем JSONP для ссылки развёртывания Google Apps Script Web App
+            if (/script\.google\.com\/macros\/s\//i.test(rawUrl)) {
+                try {
+                    const jsonpPayload = await fetchJsonpSheetData(rawUrl);
+                    const arr = Array.isArray(jsonpPayload) ? jsonpPayload : (jsonpPayload && jsonpPayload.months ? jsonpPayload.months : []);
+                    loaded = applyImportedMonths(arr, manualTrigger, 'Apps Script');
+                } catch (e) {
+                    // Переходим к обычному fetch / CSV
                 }
-            } catch (e) {
-                if (manualTrigger) showToast('Проверьте доступ к Web App URL таблицы');
+            }
+
+            // 2. Затем пробуем прямой fetch (JSON или CSV-экспорт таблицы)
+            if (!loaded) {
+                const candidateUrls = [rawUrl];
+                const csvFallbackUrl = buildCsvExportUrl(rawUrl);
+                if (csvFallbackUrl && !candidateUrls.includes(csvFallbackUrl)) {
+                    candidateUrls.push(csvFallbackUrl);
+                }
+
+                for (const url of candidateUrls) {
+                    try {
+                        const resp = await fetch(url);
+                        if (!resp.ok) continue;
+                        const text = await resp.text();
+                        const trimmed = text.trim();
+
+                        if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+                            const data = JSON.parse(trimmed);
+                            const arr = Array.isArray(data) ? data : (data.months || []);
+                            if (applyImportedMonths(arr, manualTrigger, 'Web App')) {
+                                loaded = true;
+                                break;
+                            }
+                        } else if (!trimmed.startsWith('<!DOCTYPE') && !trimmed.startsWith('<html')) {
+                            const csvItems = extractItemsFromCsvText(trimmed);
+                            if (csvItems.length > 0) {
+                                sheetMonthsData = csvItems;
+                                renderSheetMonthsDropdown();
+                                selectSheetMonth(csvItems[csvItems.length - 1].id, !manualTrigger);
+                                setSyncStatusText(`Загружено строк из CSV-экспорта таблицы: ${csvItems.length}.`);
+                                loaded = true;
+                                if (manualTrigger) showToast('Данные загружены через CSV');
+                                break;
+                            }
+                        }
+                    } catch (e) {
+                        // Пробуем следующий вариант URL
+                    }
+                }
+            }
+
+            if (!loaded) {
+                if (manualTrigger) {
+                    document.getElementById('sync-panel')?.classList.remove('hidden');
+                }
+                setSyncStatusText(
+                    'Данные из таблицы пока не получены: вставьте ссылку Web App из Apps Script (доступ «Все» / «Anyone») или откройте доступ к таблице для просмотра по ссылке, либо вставьте строки в поле «Быстрая вставка строк».',
+                    true
+                );
+                if (manualTrigger) {
+                    showToast('Данные из таблицы не получены — проверьте ссылку или вставьте строки');
+                }
             }
         }
 
