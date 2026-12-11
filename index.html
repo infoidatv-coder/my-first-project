@@ -762,7 +762,7 @@ function buildSalarySummary_() {
             sheetMonthsData.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
-                opt.textContent = `${item.label} (${item.monthName} ${item.year}) — ${formatCurrency(item.bruto)}`;
+                opt.textContent = `${item.monthName} ${item.year}`;
                 if (item.id === state.selectedMonthId) opt.selected = true;
                 select.appendChild(opt);
             });
