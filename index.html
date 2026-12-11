@@ -264,7 +264,6 @@
                                     </div>
                                     <select id="sheet-month-select" onchange="selectSheetMonth(this.value)"
                                         class="w-full text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-3 focus:ring-emerald-500/15 cursor-pointer">
-                                        <!-- Заполняется автоматически через JS -->
                                     </select>
                                 </div>
 
@@ -736,10 +735,15 @@
                     <button type="button" onclick="copyAppsScriptCode()"
                         class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-all shrink-0 cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 0 012-2h2a2 2 0 012 2"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
                         </svg>
-                        <span>Скопировать код Code.gs</span>
+                        <span>Скопировать чистый Код.gs</span>
                     </button>
+                </div>
+
+                <!-- Подсказка при ошибке SyntaxError: Unexpected token '<' в Код.gs -->
+                <div class="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
+                    <strong>Если видите «SyntaxError: Unexpected token &lt;, строка: 1, файл: Код.gs»:</strong> в файл <code>Код.gs</code> попал HTML-код страницы (начинается с <code>&lt;</code>). Удалите весь текст из <code>Код.gs</code> и вставьте только чистый скрипт Apps Script из блока ниже (начинается с <code>function onOpen()</code>).
                 </div>
 
                 <!-- Пошаговая инструкция -->
@@ -1217,24 +1221,24 @@ function round2_(num) {
         const ESTONIA_TAX_PROFILES = {
             2025: {
                 year: 2025,
-                incomeTax: 0.22,          // Подоходный налог 22%
-                socialTax: 0.33,          // Соцналог 33%
-                minSocialBase: 820.00,    // Мин. база соцналога 2025: 820 € (270.60 €)
-                empUnemp: 0.016,          // Безработица работника 1.6%
-                erUnemp: 0.008,           // Безработица работодателя 0.8%
-                defaultTaxFree: 654.00,   // Макс. необлагаемый минимум 2025 (убывает с 1200 до 2100 €)
+                incomeTax: 0.22,
+                socialTax: 0.33,
+                minSocialBase: 820.00,
+                empUnemp: 0.016,
+                erUnemp: 0.008,
+                defaultTaxFree: 654.00,
                 pensionerTaxFree: 776.00,
-                regressiveTaxFree: true,  // В 2025 г. действует формула убывающего вычета (налоговый горб)
+                regressiveTaxFree: true,
                 source: 'Справочник Эстонии 2025'
             },
             2026: {
                 year: 2026,
-                incomeTax: 0.22,          // Подоходный налог 22%
-                socialTax: 0.33,          // Соцналог 33%
-                minSocialBase: 886.00,    // Мин. база соцналога 2026: 886 € (292.38 €)
-                empUnemp: 0.016,          // Безработица работника 1.6%
-                erUnemp: 0.008,           // Безработица работодателя 0.8%
-                defaultTaxFree: 700.00,   // Единый необлагаемый минимум 2026: 700 € без убывания
+                incomeTax: 0.22,
+                socialTax: 0.33,
+                minSocialBase: 886.00,
+                empUnemp: 0.016,
+                erUnemp: 0.008,
+                defaultTaxFree: 700.00,
                 pensionerTaxFree: 776.00,
                 regressiveTaxFree: false,
                 source: 'kalkulaator.ee (2026)'
@@ -1243,7 +1247,7 @@ function round2_(num) {
                 year: 2027,
                 incomeTax: 0.22,
                 socialTax: 0.33,
-                minSocialBase: 920.00,    // Обновляется автоматически при проверке kalkulaator.ee
+                minSocialBase: 920.00,
                 empUnemp: 0.016,
                 erUnemp: 0.008,
                 defaultTaxFree: 700.00,
@@ -1253,7 +1257,6 @@ function round2_(num) {
             }
         };
 
-        // Активный налоговый профиль (по умолчанию 2026)
         let activeTaxRates = { ...ESTONIA_TAX_PROFILES[2026] };
 
         // =========================================================================
@@ -1285,7 +1288,6 @@ function round2_(num) {
                 }
             }
 
-            // Распознаем 4-значный (2025..2030) или 2-значный (25..30) год
             const match4 = lower.match(/\b(202[5-9]|2030)\b/);
             const match2 = lower.match(/(?:^|[^\d.])(2[5-9]|30)(?:$|[^\d.])/);
             let detectedYear = new Date().getFullYear();
@@ -1304,7 +1306,6 @@ function round2_(num) {
             };
         }
 
-        // Данные листов из таблицы «Работа № 2» (с автоматическим обогащением года и месяца)
         let sheetMonthsData = [
             { id: 'jan26', label: 'Янв26', bruto: 927.79 },
             { id: 'mar26', label: 'марта 26', bruto: 715.60 },
@@ -1324,7 +1325,7 @@ function round2_(num) {
             mode: 'bruto',
             amount: 1177.50,
             selectedMonthId: 'dec26',
-            yearMode: 'auto',          // 'auto' | '2025' | '2026' | '2027'
+            yearMode: 'auto',
             activeYear: 2026,
             activeMonthName: 'Декабрь',
             useTaxFree: true,
@@ -1360,7 +1361,6 @@ function round2_(num) {
                 const html = data.contents || '';
 
                 if (html.length > 500) {
-                    // Парсим актуальные параметры со страницы kalkulaator.ee
                     const taxFreeMatch = html.match(/необлагаем[а-я\s]*минимум[^0-9]{0,50}(\d{3,4})/i) ||
                                          html.match(/maksuvaba[^0-9]{0,50}(\d{3,4})/i);
                     const incomeMatch = html.match(/подоходн[а-я\s]*налог[^0-9]{0,35}(\d{2})%/i);
@@ -1419,14 +1419,12 @@ function round2_(num) {
             };
             activeTaxRates = { ...profile };
 
-            // Обновляем сумму необлагаемого минимума под выбранный год
             state.taxFreeAmount = activeTaxRates.defaultTaxFree;
             const tfInput = document.getElementById('tax-free-amount');
             if (tfInput && state.useTaxFree) {
                 tfInput.value = activeTaxRates.defaultTaxFree;
             }
 
-            // Обновляем подписи и бейджи в интерфейсе
             const minSocialEur = round2(activeTaxRates.minSocialBase * activeTaxRates.socialTax);
             const incomePct = Math.round(activeTaxRates.incomeTax * 100);
             const socialPct = Math.round(activeTaxRates.socialTax * 100);
@@ -1639,7 +1637,6 @@ function round2_(num) {
             const currentYear = now.getFullYear();
             const currentMonth = now.getMonth() + 1;
 
-            // Сначала ищем точное совпадение по году и месяцу, затем последний доступный лист
             let match = sheetMonthsData.find(m => m.year === currentYear && m.monthNum === currentMonth);
             if (!match) {
                 const sameYear = sheetMonthsData.filter(m => m.year === currentYear);
@@ -1662,7 +1659,6 @@ function round2_(num) {
             const inputEl = document.getElementById('sheet-url-input');
             const rawUrl = inputEl ? inputEl.value.trim() : '';
             const statusMsg = document.getElementById('sync-status-msg');
-            const connPill = document.getElementById('sheet-connection-pill');
 
             if (!rawUrl) {
                 if (manualTrigger) showToast('Введите Web App URL или ссылку на Google Таблицу');
@@ -1762,7 +1758,6 @@ function round2_(num) {
                 ...lastResult
             };
 
-            // Если указан Apps Script Web App URL — отправляем POST-запрос напрямую в Google Таблицу
             if (rawUrl.includes('script.google.com/macros/s/')) {
                 try {
                     await fetch(rawUrl, {
@@ -1780,7 +1775,6 @@ function round2_(num) {
                 }
             }
 
-            // Если Web App URL еще не развернут — копируем готовую строку для вставки в таблицу
             copyForGoogleSheets();
             if (manualTrigger) {
                 showToast(`Строка для «${sheetLabel}» скопирована — вставьте в таблицу через Ctrl+V`);
@@ -1877,7 +1871,6 @@ function round2_(num) {
 
             let maxTaxFree = state.useTaxFree ? Math.max(0, state.taxFreeAmount) : 0;
 
-            // Если выбран 2025 год и стандартный вычет — применяем формулу убывающего необлагаемого минимума Эстонии
             if (state.useTaxFree && activeTaxRates.regressiveTaxFree && state.taxFreeAmount === 654) {
                 if (bruto <= 1200) {
                     maxTaxFree = 654;
@@ -2205,13 +2198,11 @@ function round2_(num) {
         // 8. АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
         // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
-            // Восстанавливаем сохраненный URL таблицы / Web App
             const savedUrl = localStorage.getItem('work2_sheet_url');
             if (savedUrl) {
                 document.getElementById('sheet-url-input').value = savedUrl;
             }
 
-            // Восстанавливаем кэш ставок kalkulaator.ee если проверяли недавно
             try {
                 const cachedSync = JSON.parse(localStorage.getItem('kalkulaator_last_sync') || 'null');
                 if (cachedSync && cachedSync.profiles) {
@@ -2222,7 +2213,6 @@ function round2_(num) {
             renderSheetMonthsDropdown();
             autoSelectCurrentMonthFromSystem();
 
-            // Слушатели элементов управления
             const salaryInput = document.getElementById('salary-input');
             salaryInput.addEventListener('input', (e) => {
                 const val = parseFloat(e.target.value);
@@ -2272,7 +2262,6 @@ function round2_(num) {
                 recalculate();
             });
 
-            // Автоматически проверяем актуальные ставки с kalkulaator.ee и синхронизируемся с таблицей при старте
             syncRatesFromKalkulaator(false);
             if (savedUrl && savedUrl.includes('script.google.com/macros/s/')) {
                 syncFromGoogleSheetUrl(false);
