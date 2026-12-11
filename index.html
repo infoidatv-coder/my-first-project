@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор зарплаты Эстонии — Авто-синхронизация с «Работа № 2» и kalkulaator.ee</title>
+    <title>Калькулятор зарплаты Эстонии — «Работа № 2» и kalkulaator.ee</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
+        // Конфигурация шрифта Inter и цветовой палитры калькулятора
         tailwind.config = {
             theme: {
                 extend: {
@@ -37,6 +38,7 @@
         }
     </script>
     <style>
+        /* Базовые стили и скрытие стрелок числовых полей */
         body {
             background-color: #f8fafc;
             color: #0f172a;
@@ -49,9 +51,6 @@
         }
         input[type=number] {
             -moz-appearance: textfield;
-        }
-        .donut-segment {
-            transition: stroke-dasharray 0.45s cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 0.45s cubic-bezier(0.4, 0, 0.2, 1);
         }
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(10px); }
@@ -71,7 +70,7 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-brand-100 selection:text-brand-900">
 
-    <!-- Верхняя панель навигации / Шапка -->
+    <!-- Верхняя панель навигации -->
     <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 backdrop-blur-md bg-white/95">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -85,15 +84,14 @@
                         <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Калькулятор зарплаты</h1>
                         <span id="header-period-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200/70">
                             <span class="w-1.5 h-1.5 rounded-full bg-brand-600 live-dot"></span>
-                            <span id="header-period-text">Эстония · Декабрь 2026</span>
+                            <span id="header-period-text">Эстония · Январь 2027</span>
                         </span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-500">Авто-настройка по таблице «Работа № 2» и ставкам kalkulaator.ee</p>
+                    <p class="text-xs sm:text-sm text-slate-500">Авто-настройка года и месяца по таблице «Работа № 2» и ставкам kalkulaator.ee</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
-                <!-- Переключатель основных разделов -->
                 <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70">
                     <button type="button" id="nav-calc-btn" onclick="switchMainView('calculator')"
                         class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-xs transition-all cursor-pointer">
@@ -117,19 +115,14 @@
         </div>
     </header>
 
-    <!-- Основной контент -->
     <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow">
-        
-        <!-- ===================================================================== -->
-        <!-- РАЗДЕЛ 1: КАЛЬКУЛЯТОР + АВТО-СИНХРОНИЗАЦИЯ ТАБЛИЦЫ И KALKULAATOR.EE   -->
-        <!-- ===================================================================== -->
+        <!-- РАЗДЕЛ 1: КАЛЬКУЛЯТОР -->
         <div id="view-calculator">
-            
-            <!-- ПАНЕЛЬ АВТО-СИНХРОНИЗАЦИИ СТАВОК С KALKULAATOR.EE И ВЫБОРА ГОДА -->
+            <!-- Панель года и синхронизации ставок с kalkulaator.ee -->
             <div class="mb-6 bg-white border border-brand-200/80 rounded-2xl p-4 shadow-xs">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                     <div class="flex items-start gap-3">
-                        <div id="kalkulaator-status-icon" class="p-2.5 bg-brand-50 rounded-xl text-brand-600 shrink-0 mt-0.5">
+                        <div class="p-2.5 bg-brand-50 rounded-xl text-brand-600 shrink-0 mt-0.5">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
@@ -137,36 +130,35 @@
                         <div class="space-y-1">
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-xs sm:text-sm font-bold text-slate-900">Налоговый профиль Эстонии:</span>
-                                <span id="active-tax-year-badge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-600 text-white">2026 год</span>
+                                <span id="active-tax-year-badge" class="px-2 py-0.5 rounded-md text-xs font-bold bg-brand-600 text-white">2027 год</span>
                                 <span id="kalkulaator-sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                                     <span id="kalkulaator-sync-text">Синхронизировано с kalkulaator.ee</span>
                                 </span>
                             </div>
                             <p id="tax-rules-summary" class="text-xs text-slate-600 leading-relaxed">
-                                Подоходный налог <strong class="text-brand-700">22%</strong>, единый необлагаемый минимум до <strong class="text-emerald-700">700 € / мес</strong>, II пенсионная ступень <strong>0%/2%/4%/6%</strong>, соцналог <strong>33%</strong> (мин. ставка <strong>292,38 €</strong> при базе 886 €).
+                                Подоходный налог <strong class="text-brand-700">22%</strong>, необлагаемый минимум до <strong class="text-emerald-700">700 € / мес</strong>, II пенсионная ступень <strong>0%/2%/4%/6%</strong>, соцналог <strong>33%</strong>.
                             </p>
                             <p id="kalkulaator-last-checked" class="text-[11px] text-slate-400">
-                                Последняя проверка kalkulaator.ee: только что
+                                Последняя проверка kalkulaator.ee: при загрузке
                             </p>
                         </div>
                     </div>
 
-                    <!-- Управление годом и кнопкой обновления ставок -->
                     <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                         <div class="w-full sm:w-auto">
                             <label for="tax-year-select" class="sr-only">Налоговый год</label>
                             <select id="tax-year-select" onchange="handleYearModeChange(this.value)"
                                 class="w-full sm:w-auto text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-600 cursor-pointer">
                                 <option value="auto" selected>Год: Авто (из таблицы)</option>
-                                <option value="2025">2025 год (вычет до 654 €)</option>
-                                <option value="2026">2026 год (единый 700 €)</option>
-                                <option value="2027">2027 год (актуальные ставки)</option>
+                                <option value="2025">2025 год</option>
+                                <option value="2026">2026 год</option>
+                                <option value="2027">2027 год</option>
                             </select>
                         </div>
                         <button type="button" id="btn-sync-kalkulaator" onclick="syncRatesFromKalkulaator(true)"
                             class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition-colors cursor-pointer">
-                            <svg id="sync-kalk-spinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg id="sync-kalk-spinner" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
                             <span>Проверить kalkulaator.ee</span>
@@ -176,11 +168,9 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                
-                <!-- ЛЕВАЯ КОЛОНКА: Google Таблица «Работа № 2», Ввод и Настройки (7 колонок) -->
+                <!-- ЛЕВАЯ КОЛОНКА -->
                 <div class="lg:col-span-7 space-y-6">
-
-                    <!-- БЛОК ИНТЕГРАЦИИ С ТАБЛИЦЕЙ «РАБОТА № 2» -->
+                    <!-- Таблица «Работа № 2» -->
                     <section class="bg-white rounded-2xl shadow-sm border border-emerald-200/90 overflow-hidden">
                         <div class="bg-gradient-to-r from-emerald-600 to-teal-700 px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
@@ -193,21 +183,16 @@
                                     <div class="flex items-center gap-2">
                                         <h2 class="text-sm font-bold leading-tight">Google Таблица «Работа № 2»</h2>
                                         <span id="sheet-connection-pill" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/20 text-white">
-                                            Локальные данные «Работа № 2»
+                                            Авто-период включен
                                         </span>
                                     </div>
-                                    <p class="text-[11px] text-emerald-100">Автоматически определяет год и месяц листа, подставляет брутто и пересчитывает налоги</p>
+                                    <p id="sheet-live-poll-status" class="text-[11px] text-emerald-100">Автоматически определяет год и месяц листа, подставляет брутто и пересчитывает налоги</p>
                                 </div>
                             </div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <button type="button" onclick="toggleAddMonthForm()"
                                     class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-white text-emerald-800 hover:bg-emerald-50 transition-colors cursor-pointer">
                                     <span>+ Месяц / год</span>
-                                </button>
-                                <button type="button" onclick="autoSelectCurrentMonthFromSystem()"
-                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/15 hover:bg-white/25 text-white transition-colors cursor-pointer"
-                                    title="Найти и выбрать лист текущего месяца и года">
-                                    <span>Текущий месяц</span>
                                 </button>
                                 <a href="https://docs.google.com/spreadsheets/d/1crvMpv5Jd22yDNwHoBSKfQPGMoTu23RL5zoYdHFe2Wc/edit" target="_blank" rel="noopener noreferrer"
                                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/15 hover:bg-white/25 text-white transition-colors">
@@ -220,29 +205,16 @@
                         </div>
 
                         <div class="p-5 space-y-4">
-                            <!-- Понятный баннер статуса источника данных -->
-                            <div id="data-source-banner" class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-950">
-                                <div class="flex items-center gap-2">
-                                    <span id="data-source-dot" class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
-                                    <span id="data-source-text">
-                                        <strong>Источник:</strong> встроенные данные таблицы «Работа № 2» (включая <strong>Янв27</strong>) — для живой синхронизации приватной таблицы подключите Web App URL.
-                                    </span>
-                                </div>
-                                <button type="button" onclick="selectSheetMonth('jan27')" class="text-[11px] font-bold text-emerald-700 hover:text-emerald-900 underline shrink-0 cursor-pointer">
-                                    Открыть Янв27
-                                </button>
-                            </div>
-
-                            <!-- Форма добавления нового листа месяца / года (например Фев27, Мар27) -->
+                            <!-- Форма добавления нового листа -->
                             <div id="add-month-panel" class="hidden p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                                 <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-emerald-950">Добавить лист месяца и года в список «Работа № 2»</span>
+                                    <span class="text-xs font-bold text-emerald-950">Добавить лист месяца и года в «Работа № 2»</span>
                                     <button type="button" onclick="toggleAddMonthForm()" class="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">✕</button>
                                 </div>
                                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                                    <input type="text" id="new-month-label" placeholder="Например: Фев27 или март 2027"
+                                    <input type="text" id="new-month-label" placeholder="Например: февраль 2027 или Фев27"
                                         class="sm:col-span-6 text-xs font-medium text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-600">
-                                    <input type="number" id="new-month-bruto" placeholder="Брутто (€), напр. 1500" min="0" step="0.01"
+                                    <input type="number" id="new-month-bruto" placeholder="Брутто (€)" min="0" step="0.01"
                                         class="sm:col-span-4 text-xs font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:border-emerald-600">
                                     <button type="button" onclick="addCustomMonthToSheet()"
                                         class="sm:col-span-2 px-3 py-2 rounded-lg text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors cursor-pointer">
@@ -251,25 +223,25 @@
                                 </div>
                             </div>
 
-                            <!-- Выбор месяца из таблицы + прямое поле брутто выбранного листа -->
+                            <!-- Выбор листа и прямое поле брутто -->
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
                                 <div class="sm:col-span-7">
                                     <div class="flex items-center justify-between gap-2 mb-1.5">
                                         <label for="sheet-month-select" class="block text-xs font-semibold text-slate-700">
-                                            Лист / Период из таблицы «Работа № 2»:
+                                            Лист из таблицы «Работа № 2»:
                                         </label>
                                         <span id="detected-period-pill" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200/70 shrink-0">
-                                            Распознано: Декабрь 2026
+                                            Распознано: Январь 2027
                                         </span>
                                     </div>
                                     <select id="sheet-month-select" onchange="selectSheetMonth(this.value)"
-                                        class="w-full text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:bg-white focus:border-emerald-600 focus:ring-3 focus:ring-emerald-500/15 cursor-pointer">
+                                        class="w-full text-sm font-semibold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:bg-white focus:border-emerald-600 cursor-pointer">
                                     </select>
                                 </div>
 
                                 <div class="sm:col-span-5">
                                     <label for="sheet-quick-bruto" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                        Брутто листа (€) — сразу в расчет:
+                                        Брутто листа (€):
                                     </label>
                                     <div class="relative flex items-center">
                                         <input type="number" id="sheet-quick-bruto" step="0.01" min="0"
@@ -283,867 +255,279 @@
                             <div class="flex justify-end">
                                 <button type="button" onclick="toggleSyncPanel()"
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-colors cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                    </svg>
                                     <span>Настройка авто-обмена с Google Sheets</span>
                                 </button>
                             </div>
 
-                            <!-- Сводная мини-статистика по распознанному году из таблицы -->
+                            <!-- Сводка по выбранному году -->
                             <div class="grid grid-cols-3 gap-2.5 pt-1">
                                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                                    <span class="block text-[11px] text-slate-500">Период (Год / Месяц)</span>
-                                    <span id="sheet-selected-name" class="text-xs sm:text-sm font-bold text-slate-900 truncate block mt-0.5">Декабрь 2026</span>
+                                    <span class="block text-[11px] text-slate-500">Период</span>
+                                    <span id="sheet-selected-name" class="text-xs sm:text-sm font-bold text-slate-900 truncate block mt-0.5">Январь 2027</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                                    <span id="sheet-year-total-label" class="block text-[11px] text-slate-500">Всего за 2026 (Брутто)</span>
-                                    <span id="sheet-year-total" class="text-xs sm:text-sm font-bold text-brand-700 block mt-0.5">9 237,55 €</span>
+                                    <span id="sheet-year-total-label" class="block text-[11px] text-slate-500">Всего за год (Брутто)</span>
+                                    <span id="sheet-year-total" class="text-xs sm:text-sm font-bold text-brand-700 block mt-0.5">0,00 €</span>
                                 </div>
                                 <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70">
-                                    <span id="sheet-year-avg-label" class="block text-[11px] text-slate-500">Средняя (11 мес.)</span>
-                                    <span id="sheet-year-avg" class="text-xs sm:text-sm font-bold text-emerald-700 block mt-0.5">839,78 €</span>
+                                    <span id="sheet-year-avg-label" class="block text-[11px] text-slate-500">Средняя в мес.</span>
+                                    <span id="sheet-year-avg" class="text-xs sm:text-sm font-bold text-emerald-700 block mt-0.5">0,00 €</span>
                                 </div>
                             </div>
 
-                            <!-- Панель двусторонней синхронизации по Web App URL или CSV -->
+                            <!-- Панель ссылки и быстрой вставки строк -->
                             <div id="sync-panel" class="hidden pt-3 border-t border-slate-100 space-y-3">
                                 <div>
-                                    <div class="flex items-center justify-between mb-1">
-                                        <label for="sheet-url-input" class="block text-xs font-semibold text-slate-700">
-                                            Web App URL (из Apps Script) или ссылка на Google Таблицу:
-                                        </label>
-                                        <label class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-700 cursor-pointer">
-                                            <input type="checkbox" id="auto-push-to-sheet" checked class="rounded text-emerald-600 focus:ring-emerald-500">
-                                            <span>Авто-запись изменений в таблицу</span>
-                                        </label>
-                                    </div>
+                                    <label for="sheet-url-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                                        Web App URL (из Apps Script) или ссылка на Google Таблицу:
+                                    </label>
                                     <div class="flex flex-col sm:flex-row gap-2">
                                         <input type="url" id="sheet-url-input"
                                             value="https://docs.google.com/spreadsheets/d/1crvMpv5Jd22yDNwHoBSKfQPGMoTu23RL5zoYdHFe2Wc/edit"
-                                            placeholder="Вставьте Web App URL (https://script.google.com/macros/s/.../exec) или ссылку таблицы..."
                                             class="flex-1 text-xs text-slate-800 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:bg-white focus:border-emerald-600">
                                         <button type="button" onclick="syncFromGoogleSheetUrl(true)"
                                             class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors shrink-0 cursor-pointer">
-                                            Синхронизировать
+                                            Обновить
                                         </button>
                                     </div>
-                                    <p id="sync-status-msg" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
-                                        При указании Web App URL (развертывается за 30 секунд во вкладке «Авто-скрипт Таблицы») калькулятор <strong>автоматически</strong> считывает актуальные листы и записывает пересчитанные налоги обратно в таблицу «Работа № 2».
+                                    <p id="sync-status-msg" class="text-[11px] text-slate-500 mt-1.5">
+                                        Вставьте Web App URL из вкладки «Авто-скрипт Таблицы» для автоматического чтения листов из вашей таблицы.
                                     </p>
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-100 space-y-2">
+                                    <label for="quick-paste-textarea" class="block text-xs font-semibold text-slate-700">
+                                        Быстрая вставка строк из таблицы («Месяц — Брутто»):
+                                    </label>
+                                    <textarea id="quick-paste-textarea" rows="2"
+                                        placeholder="январь 2027	1550,00"
+                                        class="w-full text-xs font-mono text-slate-800 bg-slate-50 border border-slate-300 rounded-xl p-2.5 focus:outline-none focus:bg-white focus:border-brand-600"></textarea>
+                                    <div class="flex justify-end">
+                                        <button type="button" onclick="importFromPastedText()"
+                                            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 cursor-pointer">
+                                            Применить строки
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </section>
-                    
-                    <!-- Карточка 1: Режим расчета и Сумма -->
+
+                    <!-- Ввод суммы и режим -->
                     <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                             1. Исходная сумма и направление расчета
                         </label>
-                        
-                        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-100 rounded-xl mb-6" role="tablist">
-                            <button type="button" id="tab-bruto" onclick="setMode('bruto')" role="tab" aria-selected="true"
-                                class="mode-btn py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-brand-700 shadow-sm cursor-pointer">
-                                <span class="block">Брутто</span>
-                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">Brutopalk</span>
+                        <div class="grid grid-cols-3 gap-1.5 p-1.5 bg-slate-100 rounded-xl mb-5">
+                            <button type="button" id="tab-bruto" onclick="setMode('bruto')"
+                                class="mode-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm cursor-pointer">
+                                Брутто
                             </button>
-                            <button type="button" id="tab-neto" onclick="setMode('neto')" role="tab" aria-selected="false"
-                                class="mode-btn py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900 cursor-pointer">
-                                <span class="block">Нетто (на руки)</span>
-                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">Netopalk</span>
+                            <button type="button" id="tab-neto" onclick="setMode('neto')"
+                                class="mode-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                                Нетто
                             </button>
-                            <button type="button" id="tab-fund" onclick="setMode('fund')" role="tab" aria-selected="false"
-                                class="mode-btn py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900 cursor-pointer">
-                                <span class="block">Фонд зарплаты</span>
-                                <span class="block text-[11px] font-normal text-slate-500 mt-0.5">Palgafond</span>
+                            <button type="button" id="tab-fund" onclick="setMode('fund')"
+                                class="mode-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer">
+                                Фонд
                             </button>
                         </div>
 
-                        <div>
-                            <div class="flex items-center justify-between mb-2">
-                                <label for="salary-input" id="input-label" class="text-sm font-semibold text-slate-800">
-                                    Брутто-зарплата (Brutopalk), € / мес
-                                </label>
-                                <span id="mode-hint" class="text-xs text-slate-500">Автоматически подставлено из выбранного листа</span>
-                            </div>
-                            
-                            <div class="relative flex items-center">
-                                <input type="number" id="salary-input" value="839.33" min="0" max="1000000" step="0.01" inputmode="decimal"
-                                    class="w-full text-2xl sm:text-3xl font-bold text-slate-900 bg-slate-50/70 border-2 border-slate-200 rounded-xl pl-4 pr-14 py-3.5 focus:outline-none focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 transition-all"
-                                    placeholder="0.00">
-                                <div class="absolute right-4 flex items-center pointer-events-none">
-                                    <span class="text-xl sm:text-2xl font-bold text-slate-400">€</span>
-                                </div>
-                            </div>
-
-                            <!-- Быстрые кнопки пресетов -->
-                            <div class="mt-3.5 flex flex-wrap items-center gap-2">
-                                <span class="text-xs text-slate-400 mr-1">Быстрый выбор:</span>
-                                <button type="button" onclick="setAmount(1000)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer">1 000 €</button>
-                                <button type="button" onclick="setAmount(1500)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer">1 500 €</button>
-                                <button type="button" onclick="setAmount(2000)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer">2 000 €</button>
-                                <button type="button" onclick="setAmount(2500)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer">2 500 €</button>
-                                <button type="button" onclick="setAmount(3000)" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer">3 000 €</button>
-                            </div>
+                        <label for="salary-input" id="input-label" class="block text-sm font-semibold text-slate-800 mb-2">
+                            Брутто-зарплата (Brutopalk), € / мес
+                        </label>
+                        <div class="relative flex items-center">
+                            <input type="number" id="salary-input" value="0.00" min="0" max="1000000" step="0.01" inputmode="decimal"
+                                class="w-full text-2xl sm:text-3xl font-bold text-slate-900 bg-slate-50/70 border-2 border-slate-200 rounded-xl pl-4 pr-14 py-3 focus:outline-none focus:bg-white focus:border-brand-600">
+                            <span class="absolute right-4 text-xl sm:text-2xl font-bold text-slate-400">€</span>
                         </div>
                     </section>
 
-                    <!-- Карточка 2: Налоговые параметры выбранного года -->
-                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-5">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                            <h2 id="tax-settings-title" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                2. Налоговые параметры и вычеты (2026)
-                            </h2>
-                            <button type="button" onclick="resetDefaults()" class="text-xs font-medium text-brand-600 hover:text-brand-800 transition-colors cursor-pointer">
-                                Сбросить к текущему месяцу
-                            </button>
-                        </div>
+                    <!-- Налоговые параметры -->
+                    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-4">
+                        <h2 id="tax-settings-title" class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                            2. Налоговые параметры (2027)
+                        </h2>
 
-                        <!-- Параметр A: Не облагаемый налогом минимум -->
                         <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/70 space-y-3">
-                            <div class="flex items-start justify-between gap-3">
-                                <label class="flex items-start gap-3 cursor-pointer select-none">
-                                    <input type="checkbox" id="use-tax-free" checked
-                                        class="mt-1 w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-500 cursor-pointer">
-                                    <div>
-                                        <span class="block text-sm font-semibold text-slate-800">Учитывать не облагаемый налогом минимум</span>
-                                        <span id="tax-free-description" class="block text-xs text-slate-500 mt-0.5">Maksuvaba tulu — в 2026 году единый максимум 700 €/мес (776 €/мес для пенсионеров)</span>
-                                    </div>
-                                </label>
-                            </div>
-
-                            <div id="tax-free-input-wrapper" class="pl-7 pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
-                                <div class="relative w-full sm:w-44">
-                                    <input type="number" id="tax-free-amount" value="700" min="0" max="1000" step="1"
-                                        class="w-full text-sm font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/15">
-                                    <span class="absolute right-3 top-2 text-sm font-medium text-slate-400">€</span>
+                            <label class="flex items-start gap-3 cursor-pointer select-none">
+                                <input type="checkbox" id="use-tax-free" checked class="mt-1 w-4 h-4 rounded text-brand-600">
+                                <div>
+                                    <span class="block text-sm font-semibold text-slate-800">Не облагаемый налогом минимум</span>
+                                    <span id="tax-free-description" class="block text-xs text-slate-500">Maksuvaba tulu</span>
                                 </div>
-                                <div class="flex flex-wrap items-center gap-1.5">
-                                    <button type="button" id="btn-tf-standard" onclick="applyStandardTaxFreeForYear()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 hover:border-brand-300 text-slate-700 transition-colors cursor-pointer">
-                                        Стандарт 700 €
-                                    </button>
-                                    <button type="button" id="btn-tf-pension" onclick="applyPensionTaxFreeForYear()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 hover:border-brand-300 text-slate-700 transition-colors cursor-pointer">
-                                        Пенс. 776 €
-                                    </button>
-                                </div>
+                            </label>
+                            <div class="pl-7 flex flex-wrap items-center gap-2">
+                                <input type="number" id="tax-free-amount" value="700" min="0" max="1200" step="1"
+                                    class="w-32 text-sm font-semibold text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-1.5">
+                                <button type="button" id="btn-tf-standard" onclick="applyStandardTaxFreeForYear()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 hover:border-brand-300 cursor-pointer">
+                                    Стандарт 700 €
+                                </button>
+                                <button type="button" id="btn-tf-pension" onclick="applyPensionTaxFreeForYear()" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-white border border-slate-200 hover:border-brand-300 cursor-pointer">
+                                    Пенс. 776 €
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Параметр B: Накопительная пенсия II ступени -->
-                        <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/70">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <span class="block text-sm font-semibold text-slate-800">Накопительная пенсия II ступени</span>
-                                    <span class="block text-xs text-slate-500 mt-0.5">Kogumispension — ставка взноса работника (0%, 2%, 4% или 6%)</span>
-                                </div>
-                                <div class="grid grid-cols-4 gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shrink-0">
-                                    <button type="button" onclick="setPensionRate(0)" data-rate="0" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">0%</button>
-                                    <button type="button" onclick="setPensionRate(2)" data-rate="2" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer">2%</button>
-                                    <button type="button" onclick="setPensionRate(4)" data-rate="4" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">4%</button>
-                                    <button type="button" onclick="setPensionRate(6)" data-rate="6" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer">6%</button>
-                                </div>
+                        <div class="p-4 rounded-xl bg-slate-50/80 border border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-sm font-semibold text-slate-800">Пенсия II ступени</span>
+                            <div class="grid grid-cols-4 gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+                                <button type="button" onclick="setPensionRate(0)" data-rate="0" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">0%</button>
+                                <button type="button" onclick="setPensionRate(2)" data-rate="2" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white cursor-pointer">2%</button>
+                                <button type="button" onclick="setPensionRate(4)" data-rate="4" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">4%</button>
+                                <button type="button" onclick="setPensionRate(6)" data-rate="6" class="pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">6%</button>
                             </div>
                         </div>
 
-                        <!-- Параметр C: Чекбоксы страхования и соцналога -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200/80 hover:border-slate-300 cursor-pointer transition-colors bg-white select-none">
-                                <input type="checkbox" id="emp-unemp" checked
-                                    class="mt-0.5 w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-500 cursor-pointer">
-                                <div>
-                                    <span id="label-emp-unemp-rate" class="block text-xs sm:text-sm font-semibold text-slate-800">Страховка от безработицы работника (1,6%)</span>
-                                    <span class="block text-[11px] text-slate-500 mt-0.5">Не удерживается с пенсионеров по старости</span>
-                                </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/80 text-xs font-semibold text-slate-800 cursor-pointer">
+                                <input type="checkbox" id="emp-unemp" checked class="w-4 h-4 rounded text-brand-600">
+                                <span id="label-emp-unemp-rate">Безработица работника (1,6%)</span>
                             </label>
-
-                            <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200/80 hover:border-slate-300 cursor-pointer transition-colors bg-white select-none">
-                                <input type="checkbox" id="er-unemp" checked
-                                    class="mt-0.5 w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-500 cursor-pointer">
-                                <div>
-                                    <span id="label-er-unemp-rate" class="block text-xs sm:text-sm font-semibold text-slate-800">Страховка от безработицы работодателя (0,8%)</span>
-                                    <span class="block text-[11px] text-slate-500 mt-0.5">Оплачивается работодателем сверх брутто</span>
-                                </div>
+                            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200/80 text-xs font-semibold text-slate-800 cursor-pointer">
+                                <input type="checkbox" id="er-unemp" checked class="w-4 h-4 rounded text-brand-600">
+                                <span id="label-er-unemp-rate">Безработица работодателя (0,8%)</span>
                             </label>
-
-                            <label class="sm:col-span-2 flex items-start gap-3 p-3.5 rounded-xl border border-slate-200/80 hover:border-slate-300 cursor-pointer transition-colors bg-white select-none">
-                                <input type="checkbox" id="min-social-tax"
-                                    class="mt-0.5 w-4 h-4 rounded text-brand-600 border-slate-300 focus:ring-brand-500 cursor-pointer">
-                                <div>
-                                    <span id="label-min-social-title" class="block text-xs sm:text-sm font-semibold text-slate-800">Учитывать минимальную обязанность по соцналогу (292,38 € / мес)</span>
-                                    <span id="label-min-social-desc" class="block text-[11px] text-slate-500 mt-0.5">Месячная ставка для мин. соцналога составляет 886 € (33% = 292,38 €), актуально при неполной занятости</span>
-                                </div>
-                            </label>
-                        </div>
-
-                        <!-- Актуальная ставка подоходного налога -->
-                        <div class="flex items-center justify-between text-xs text-slate-500 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100">
-                            <span id="label-income-tax-year">Ставка подоходного налога (Tulumaks) в 2026 году:</span>
-                            <span id="badge-income-tax-rate" class="font-bold text-slate-800 bg-white px-2.5 py-0.5 rounded-md border border-slate-200">22%</span>
                         </div>
                     </section>
                 </div>
 
-                <!-- ПРАВАЯ КОЛОНКА: Результаты и диаграмма (5 колонок) -->
+                <!-- ПРАВАЯ КОЛОНКА: РЕЗУЛЬТАТЫ -->
                 <div class="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-                    
-                    <!-- Акцентная итоговая карточка Нетто / Брутто -->
-                    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white rounded-2xl p-6 shadow-lg relative overflow-hidden">
-                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                        <div class="absolute -left-10 -bottom-10 w-40 h-40 bg-brand-500/20 rounded-full blur-2xl pointer-events-none"></div>
-
-                        <div class="relative z-10">
-                            <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">
-                                    Нетто-зарплата (на руки)
-                                </span>
-                                <span id="neto-share-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-                                    64.2% от фонда
-                                </span>
+                    <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-brand-950 text-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Нетто-зарплата (на руки)</span>
+                            <span id="neto-share-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">0% от фонда</span>
+                        </div>
+                        <div id="hero-neto" class="text-3xl sm:text-4xl font-extrabold my-1">0,00 €</div>
+                        <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-4">
+                            <div>
+                                <span class="block text-[11px] text-slate-400">Брутто-зарплата</span>
+                                <span id="hero-bruto" class="text-lg font-bold">0,00 €</span>
                             </div>
-                            <div class="flex items-baseline gap-2 my-1">
-                                <span id="hero-neto" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">777,94 €</span>
-                                <span class="text-xs text-slate-400">/ мес</span>
-                            </div>
-
-                            <div class="mt-4 pt-4 border-t border-white/10 grid grid-cols-2 gap-4">
-                                <div>
-                                    <span class="block text-[11px] text-slate-400">Брутто-зарплата</span>
-                                    <span id="hero-bruto" class="text-base sm:text-lg font-bold text-white">839,33 €</span>
-                                </div>
-                                <div>
-                                    <span class="block text-[11px] text-slate-400">Расходы работодателя</span>
-                                    <span id="hero-fund" class="text-base sm:text-lg font-bold text-brand-300">1 123,02 €</span>
-                                </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-400">Фонд работодателя</span>
+                                <span id="hero-fund" class="text-lg font-bold text-brand-300">0,00 €</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Визуальная диаграмма распределения фонда зарплаты -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
-                        <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">
-                            Структура фонда зарплаты (Palgafond)
-                        </h3>
-
-                        <div class="flex flex-col sm:flex-row items-center gap-6">
-                            <!-- SVG Кольцевая диаграмма -->
-                            <div class="relative w-36 h-36 shrink-0">
-                                <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="38" fill="transparent" stroke="#f1f5f9" stroke-width="14"></circle>
-                                    <circle id="chart-neto" class="donut-segment" cx="50" cy="50" r="38" fill="transparent"
-                                        stroke="#10b981" stroke-width="14" stroke-dasharray="142 238.76" stroke-dashoffset="0"></circle>
-                                    <circle id="chart-pension" class="donut-segment" cx="50" cy="50" r="38" fill="transparent"
-                                        stroke="#3b82f6" stroke-width="14" stroke-dasharray="4 238.76" stroke-dashoffset="-142"></circle>
-                                    <circle id="chart-taxes" class="donut-segment" cx="50" cy="50" r="38" fill="transparent"
-                                        stroke="#64748b" stroke-width="14" stroke-dasharray="92.76 238.76" stroke-dashoffset="-146"></circle>
-                                </svg>
-                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                    <span id="chart-center-pct" class="text-lg font-extrabold text-slate-800 leading-none">69.3%</span>
-                                    <span class="text-[10px] font-medium text-slate-400 mt-1">на руки</span>
-                                </div>
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 space-y-3 text-sm">
+                        <div class="flex justify-between font-semibold text-slate-900 pb-2 border-b border-slate-100">
+                            <span>Фонд зарплаты (Palgafond)</span>
+                            <span id="res-fund">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span id="detail-social-label">Социальный налог (33%)</span>
+                            <span id="res-social" class="font-medium text-slate-800">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span id="detail-er-unemp-label">Безработица работодателя (0,8%)</span>
+                            <span id="res-er-unemp" class="font-medium text-slate-800">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between font-semibold text-brand-950 py-2 border-y border-slate-100">
+                            <span>Брутто (Brutopalk)</span>
+                            <span id="res-bruto">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span id="label-pension">Пенсия II ст. (2%)</span>
+                            <span id="res-pension" class="font-medium text-slate-800">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span id="detail-emp-unemp-label">Безработица работника (1,6%)</span>
+                            <span id="res-emp-unemp" class="font-medium text-slate-800">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <div>
+                                <span id="detail-income-tax-label">Подоходный налог (22%)</span>
+                                <span id="applied-taxfree-note" class="block text-[11px] text-slate-400"></span>
                             </div>
-
-                            <!-- Легенда диаграммы -->
-                            <div class="w-full space-y-2.5 text-xs">
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
-                                        <span class="text-slate-600 font-medium">Работнику на руки</span>
-                                    </div>
-                                    <div class="text-right">
-                                        <span id="leg-neto-eur" class="font-bold text-slate-900">777,94 €</span>
-                                        <span id="leg-neto-pct" class="text-slate-400 ml-1">(69.3%)</span>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-3 h-3 rounded-full bg-brand-500 shrink-0"></span>
-                                        <span class="text-slate-600 font-medium">Пенсия II ступени</span>
-                                    </div>
-                                    <div class="text-right">
-                                        <span id="leg-pension-eur" class="font-bold text-slate-900">16,79 €</span>
-                                        <span id="leg-pension-pct" class="text-slate-400 ml-1">(1.5%)</span>
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between">
-                                    <div class="flex items-center gap-2">
-                                        <span class="w-3 h-3 rounded-full bg-slate-500 shrink-0"></span>
-                                        <span class="text-slate-600 font-medium">Все налоги и взносы</span>
-                                    </div>
-                                    <div class="text-right">
-                                        <span id="leg-taxes-eur" class="font-bold text-slate-900">328,29 €</span>
-                                        <span id="leg-taxes-pct" class="text-slate-400 ml-1">(29.2%)</span>
-                                    </div>
-                                </div>
-
-                                <div class="pt-1">
-                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden flex">
-                                        <div id="bar-neto" class="bg-emerald-500 h-full transition-all duration-300" style="width: 69.3%"></div>
-                                        <div id="bar-pension" class="bg-brand-500 h-full transition-all duration-300" style="width: 1.5%"></div>
-                                        <div id="bar-taxes" class="bg-slate-500 h-full transition-all duration-300" style="width: 29.2%"></div>
-                                    </div>
-                                </div>
-                            </div>
+                            <span id="res-income-tax" class="font-medium text-slate-800">0,00 €</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-emerald-950 pt-2 border-t border-slate-200">
+                            <span>Нетто (Netopalk)</span>
+                            <span id="res-neto" class="text-base text-emerald-700">0,00 €</span>
                         </div>
                     </div>
-
-                    <!-- Детальная таблица расчетов -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                                Детализация расчетов (в месяц)
-                            </h3>
-                            <span class="text-[11px] font-medium text-slate-400">Доля от фонда</span>
-                        </div>
-
-                        <div class="divide-y divide-slate-100 text-sm">
-                            <!-- Общие расходы работодателя -->
-                            <div class="px-5 py-3 bg-slate-50/70 flex items-center justify-between font-semibold text-slate-900">
-                                <span>Общие расходы работодателя (Palgafond)</span>
-                                <div class="text-right">
-                                    <span id="res-fund">1 123,02 €</span>
-                                    <span class="text-xs text-slate-400 font-normal ml-1.5 w-12 inline-block">100%</span>
-                                </div>
-                            </div>
-
-                            <!-- Социальный налог -->
-                            <div class="px-5 py-2.5 flex items-center justify-between text-slate-600">
-                                <span class="flex items-center gap-1.5">
-                                    <span id="detail-social-label">Социальный налог (33%)</span>
-                                    <span id="min-social-badge" class="hidden text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-medium">мин. ставка</span>
-                                </span>
-                                <div class="text-right">
-                                    <span id="res-social" class="font-medium text-slate-800">276,98 €</span>
-                                    <span id="pct-social" class="text-xs text-slate-400 ml-1.5 w-12 inline-block">24.7%</span>
-                                </div>
-                            </div>
-
-                            <!-- Страхование от безработицы работодателя -->
-                            <div class="px-5 py-2.5 flex items-center justify-between text-slate-600">
-                                <span id="detail-er-unemp-label">Страхование от безработицы (0,8%)</span>
-                                <div class="text-right">
-                                    <span id="res-er-unemp" class="font-medium text-slate-800">6,71 €</span>
-                                    <span id="pct-er-unemp" class="text-xs text-slate-400 ml-1.5 w-12 inline-block">0.6%</span>
-                                </div>
-                            </div>
-
-                            <!-- Брутто-зарплата -->
-                            <div class="px-5 py-3 bg-brand-50/50 flex items-center justify-between font-semibold text-brand-950 border-y border-brand-100/80">
-                                <span>Брутто-зарплата (Brutopalk)</span>
-                                <div class="text-right">
-                                    <span id="res-bruto">839,33 €</span>
-                                    <span id="pct-bruto" class="text-xs text-brand-600/80 font-medium ml-1.5 w-12 inline-block">74.7%</span>
-                                </div>
-                            </div>
-
-                            <!-- Накопительная пенсия II ступени -->
-                            <div class="px-5 py-2.5 flex items-center justify-between text-slate-600">
-                                <span id="label-pension">Накопительная пенсия II ст. (2%)</span>
-                                <div class="text-right">
-                                    <span id="res-pension" class="font-medium text-slate-800">16,79 €</span>
-                                    <span id="pct-pension" class="text-xs text-slate-400 ml-1.5 w-12 inline-block">1.5%</span>
-                                </div>
-                            </div>
-
-                            <!-- Страхование от безработицы работника -->
-                            <div class="px-5 py-2.5 flex items-center justify-between text-slate-600">
-                                <span id="detail-emp-unemp-label">Страхование от безработицы (1,6%)</span>
-                                <div class="text-right">
-                                    <span id="res-emp-unemp" class="font-medium text-slate-800">13,43 €</span>
-                                    <span id="pct-emp-unemp" class="text-xs text-slate-400 ml-1.5 w-12 inline-block">1.2%</span>
-                                </div>
-                            </div>
-
-                            <!-- Подоходный налог -->
-                            <div class="px-5 py-2.5 flex items-center justify-between text-slate-600">
-                                <div>
-                                    <span id="detail-income-tax-label">Подоходный налог (22%)</span>
-                                    <span id="applied-taxfree-note" class="block text-[11px] text-slate-400">необлаг. минимум: 700,00 €</span>
-                                </div>
-                                <div class="text-right">
-                                    <span id="res-income-tax" class="font-medium text-slate-800">23,99 €</span>
-                                    <span id="pct-income-tax" class="text-xs text-slate-400 ml-1.5 w-12 inline-block">2.1%</span>
-                                </div>
-                            </div>
-
-                            <!-- Нетто-зарплата (на руки) -->
-                            <div class="px-5 py-3.5 bg-emerald-50/80 flex items-center justify-between font-bold text-emerald-950">
-                                <span class="flex items-center gap-2">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    <span>Нетто-зарплата (Netopalk)</span>
-                                </span>
-                                <div class="text-right">
-                                    <span id="res-neto" class="text-base text-emerald-700">785,12 €</span>
-                                    <span id="pct-neto" class="text-xs text-emerald-600 font-semibold ml-1.5 w-12 inline-block">69.9%</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Кнопки действий внизу карточки -->
-                        <div class="p-4 bg-slate-50 border-t border-slate-200/70 space-y-2">
-                            <button type="button" onclick="pushCalculationToGoogleSheet(true)"
-                                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 shadow-xs transition-all cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
-                                </svg>
-                                <span>Записать расчет в Google Таблицу «Работа № 2»</span>
-                            </button>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <button type="button" onclick="copySummary()"
-                                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 transition-all cursor-pointer">
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                                    </svg>
-                                    <span>Копировать текст</span>
-                                </button>
-
-                                <button type="button" onclick="copyForGoogleSheets()"
-                                    class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 transition-all cursor-pointer"
-                                    title="Скопировать строку значений с табуляцией для вставки через Ctrl+V">
-                                    <svg class="w-3.5 h-3.5 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-                                    </svg>
-                                    <span>Строка для Ctrl+V</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </div>
         </div>
 
-        <!-- ===================================================================== -->
-        <!-- РАЗДЕЛ 2: АВТОМАТИЧЕСКИЙ GOOGLE APPS SCRIPT ДЛЯ ТАБЛИЦЫ «РАБОТА № 2»  -->
-        <!-- ===================================================================== -->
-        <div id="view-integration" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5 mb-6">
-                    <div>
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 mb-2">
-                            Полная автоматизация (onEdit + Cron + Web App API)
-                        </span>
-                        <h2 class="text-xl font-bold text-slate-900">Умный скрипт для таблицы «Работа № 2» (Code.gs)</h2>
-                        <p class="text-sm text-slate-500 mt-1">
-                            Скрипт сам распознает <strong>год и месяц</strong> любого листа (<em>Янв26, марта 26, Янв27, февраль 2027</em>), автоматически загружает свежие налоговые ставки с <strong>kalkulaator.ee</strong>, пересчитывает цифры при любом редактировании ячеек (<code>onEdit</code>) и обеспечивает двустороннюю связь с этим веб-калькулятором.
-                        </p>
-                    </div>
-                    <button type="button" onclick="copyAppsScriptCode()"
-                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-xs transition-all shrink-0 cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                        </svg>
-                        <span>Скопировать чистый Код.gs</span>
-                    </button>
+        <!-- РАЗДЕЛ 2: КОД ДЛЯ GOOGLE APPS SCRIPT -->
+        <div id="view-integration" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Чистый код Google Apps Script (Code.gs) для таблицы «Работа № 2»</h2>
+                    <p class="text-xs text-slate-500">Вставьте этот JavaScript-код (без HTML-тегов) в файл <code class="font-mono">Код.gs</code> редактора Apps Script.</p>
                 </div>
-
-                <!-- Подсказка при ошибке SyntaxError: Unexpected token '<' в Код.gs -->
-                <div class="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950">
-                    <strong>Если видите «SyntaxError: Unexpected token &lt;, строка: 1, файл: Код.gs»:</strong> в файл <code>Код.gs</code> попал HTML-код страницы (начинается с <code>&lt;</code>). Удалите весь текст из <code>Код.gs</code> и вставьте только чистый скрипт Apps Script из блока ниже (начинается с <code>function onOpen()</code>).
-                </div>
-
-                <!-- Пошаговая инструкция -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold text-xs flex items-center justify-center mb-2.5">1</div>
-                        <h3 class="text-sm font-bold text-slate-900">Вставьте код в Apps Script</h3>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                            В таблице <strong>«Работа № 2»</strong> откройте <strong>Расширения → Apps Script</strong>, вставьте код ниже в <code>Code.gs</code> и сохраните (Ctrl+S).
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold text-xs flex items-center justify-center mb-2.5">2</div>
-                        <h3 class="text-sm font-bold text-slate-900">Включите авто-обновление</h3>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Обновите таблицу, нажмите в меню <strong>💰 Калькулятор зарплаты → ⚡ Включить авто-синхронизацию (триггеры)</strong>. Скрипт начнет сам обновлять ставки с kalkulaator.ee и пересчитывать строки!
-                        </p>
-                    </div>
-                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                        <div class="w-7 h-7 rounded-lg bg-brand-600 text-white font-bold text-xs flex items-center justify-center mb-2.5">3</div>
-                        <h3 class="text-sm font-bold text-slate-900">Подключите Web App (опционально)</h3>
-                        <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                            Нажмите <strong>Начать развертывание → Веб-приложение</strong> (Доступ: <em>Все</em>), скопируйте URL и вставьте его в «Настройка авто-обмена» в калькуляторе.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Блок с кодом Google Apps Script -->
-                <div class="relative">
-                    <pre id="apps-script-code" class="bg-slate-900 text-slate-100 rounded-xl p-4 sm:p-5 text-xs font-mono overflow-x-auto leading-relaxed border border-slate-800 max-h-[500px] overflow-y-auto">/**
- * УМНЫЙ КАЛЬКУЛЯТОР ЗАРПЛАТЫ ЭСТОНИИ ДЛЯ ТАБЛИЦЫ «РАБОТА № 2»
- * - Автоматически распознает год и месяц из названий листов (Янв26, марта 26, Янв27, февраль 2027 и т.д.)
- * - Автоматически парсит актуальные налоговые ставки с https://www.kalkulaator.ee/ru/kalkulyator-zarplaty
- * - Автоматически пересчитывает сводку и листы при редактировании ячеек (onEdit) и по расписанию
- * - Поддерживает двусторонний обмен с веб-калькулятором через doGet / doPost
- */
-
-function onOpen() {
+                <button type="button" onclick="copyAppsScriptCode()"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 cursor-pointer shrink-0">
+                    Копировать чистый Код.gs
+                </button>
+            </div>
+            <pre id="apps-script-code" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed">function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('💰 Калькулятор зарплаты')
-    .addItem('🔄 Обновить ставки с kalkulaator.ee и пересчитать всё', 'fullAutoSyncAndCalculate')
-    .addItem('⚡ Включить авто-синхронизацию (триггеры)', 'installAutoTriggers')
-    .addItem('📱 Открыть калькулятор в боковой панели', 'openSalarySidebar')
+    .addItem('📊 Обновить сводку по всем месяцам', 'buildSalarySummary_')
     .addToUi();
 }
 
-/**
- * Автоматический триггер при любом изменении данных в таблице
- */
-function onEdit(e) {
-  if (!e || !e.range) return;
-  var sheet = e.range.getSheet();
-  var name = sheet.getName();
-  if (name === 'Сводка Зарплаты' || name === 'Настройки Налогов') return;
-
-  // Пересчитываем сводку при изменении сумм на листе месяца
-  buildAutoSalarySummary_();
-}
-
-/**
- * Установка триггеров: ежедневная проверка ставок kalkulaator.ee + автопересчет при правках
- */
-function installAutoTriggers() {
-  var triggers = ScriptApp.getProjectTriggers();
-  for (var i = 0; i < triggers.length; i++) {
-    ScriptApp.deleteTrigger(triggers[i]);
-  }
-  // Ежедневная проверка обновлений на kalkulaator.ee в 09:00
-  ScriptApp.newTrigger('fullAutoSyncAndCalculate')
-    .timeBased()
-    .everyDays(1)
-    .atHour(9)
-    .create();
-
-  fullAutoSyncAndCalculate();
-  SpreadsheetApp.getUi().alert('Готово! Автоматическая синхронизация с kalkulaator.ee и автопересчет таблицы включены.');
-}
-
-/**
- * Полный цикл: 1) Загрузка ставок с kalkulaator.ee -> 2) Пересчет всех листов по их году и месяцу
- */
-function fullAutoSyncAndCalculate() {
-  fetchAndCacheKalkulaatorRates_();
-  buildAutoSalarySummary_();
-}
-
-/**
- * Загрузка и парсинг актуальных ставок с https://www.kalkulaator.ee/ru/kalkulyator-zarplaty
- */
-function fetchAndCacheKalkulaatorRates_() {
-  var props = PropertiesService.getScriptProperties();
-  var url = 'https://www.kalkulaator.ee/ru/kalkulyator-zarplaty';
-  var nowYear = new Date().getFullYear();
-
-  // Базовые ставки Эстонии по годам (резерв)
-  var rates = {
-    year: nowYear,
-    incomeTax: 0.22,
-    taxFreeMax: nowYear <= 2025 ? 654 : 700,
-    empUnemp: 0.016,
-    erUnemp: 0.008,
-    socialTax: 0.33,
-    minSocialBase: nowYear <= 2025 ? 820 : 886,
-    updatedAt: new Date().toISOString(),
-    source: 'fallback'
-  };
-
-  try {
-    var response = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
-    if (response.getResponseCode() === 200) {
-      var html = response.getContentText('UTF-8');
-
-      // Ищем актуальный необлагаемый минимум (например 700 или 776) и ставку подоходного налога (22%)
-      var taxFreeMatch = html.match(/необлагаем[а-я\s]*минимум[^0-9]{0,40}(\d{3,4})/i) ||
-                           html.match(/maksuvaba[^0-9]{0,40}(\d{3,4})/i);
-      if (taxFreeMatch && Number(taxFreeMatch[1]) >= 500 && Number(taxFreeMatch[1]) <= 1200) {
-        rates.taxFreeMax = Number(taxFreeMatch[1]);
-      }
-
-      var incomeMatch = html.match(/подоходн[а-я\s]*налог[^0-9]{0,30}(\d{2})%/i);
-      if (incomeMatch && Number(incomeMatch[1]) >= 15 && Number(incomeMatch[1]) <= 35) {
-        rates.incomeTax = Number(incomeMatch[1]) / 100;
-      }
-
-      var minSocialMatch = html.match(/(\d{3,4})\s*(?:€|евро)[^.]{0,60}социальн/i);
-      if (minSocialMatch && Number(minSocialMatch[1]) >= 700 && Number(minSocialMatch[1]) <= 1500) {
-        rates.minSocialBase = Number(minSocialMatch[1]);
-      }
-
-      rates.source = 'kalkulaator.ee';
-    }
-  } catch (err) {
-    Logger.log('Ошибка при обращении к kalkulaator.ee: ' + err);
-  }
-
-  props.setProperty('KALKULAATOR_RATES_JSON', JSON.stringify(rates));
-  return rates;
-}
-
-/**
- * Автоматическое распознавание года и месяца из названия листа (например: "Янв26", "марта 26", "февраль 2027")
- */
-function parsePeriodFromSheetName_(sheetName) {
-  var lower = String(sheetName).toLowerCase().trim();
-  var months = [
-    { num: 1, name: 'Январь', keys: ['янв', 'jan', 'jaan'] },
-    { num: 2, name: 'Февраль', keys: ['фев', 'feb', 'veeb'] },
-    { num: 3, name: 'Март', keys: ['мар', 'mar', 'märt'] },
-    { num: 4, name: 'Апрель', keys: ['апр', 'apr', 'apri'] },
-    { num: 5, name: 'Май', keys: ['май', 'мая', 'may', 'mai'] },
-    { num: 6, name: 'Июнь', keys: ['июн', 'jun', 'juun'] },
-    { num: 7, name: 'Июль', keys: ['июл', 'jul', 'juul'] },
-    { num: 8, name: 'Август', keys: ['авг', 'aug', 'augu'] },
-    { num: 9, name: 'Сентябрь', keys: ['сен', 'sep', 'sept'] },
-    { num: 10, name: 'Октябрь', keys: ['окт', 'oct', 'okt'] },
-    { num: 11, name: 'Ноябрь', keys: ['ноя', 'nov', 'nove'] },
-    { num: 12, name: 'Декабрь', keys: ['дек', 'dec', 'dets'] }
-  ];
-
-  var detectedMonth = null;
-  for (var i = 0; i < months.length; i++) {
-    for (var k = 0; k < months[i].keys.length; k++) {
-      if (lower.indexOf(months[i].keys[k]) !== -1) {
-        detectedMonth = months[i];
-        break;
-      }
-    }
-    if (detectedMonth) break;
-  }
-
-  // Поиск 4-значного (2025, 2026, 2027) или 2-значного (25, 26, 27) года
-  var yearMatch4 = lower.match(/20(2\d)/);
-  var yearMatch2 = lower.match(/(?:^|[^\d])(2[4-9])(?:$|[^\d])/);
-  var detectedYear = new Date().getFullYear();
-
-  if (yearMatch4) {
-    detectedYear = Number('20' + yearMatch4[1]);
-  } else if (yearMatch2) {
-    detectedYear = Number('20' + yearMatch2[1]);
-  }
-
-  return {
-    isMonthSheet: detectedMonth !== null,
-    monthNum: detectedMonth ? detectedMonth.num : 0,
-    monthName: detectedMonth ? detectedMonth.name : sheetName,
-    year: detectedYear
-  };
-}
-
-/**
- * Сбор данных по всем листам и расчет налогов с учетом распознанного года каждого листа
- */
-function buildAutoSalarySummary_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var props = PropertiesService.getScriptProperties();
-  var cachedRaw = props.getProperty('KALKULAATOR_RATES_JSON');
-  var liveRates = cachedRaw ? JSON.parse(cachedRaw) : fetchAndCacheKalkulaatorRates_();
-
-  var summaryName = 'Сводка Зарплаты';
-  var summarySheet = ss.getSheetByName(summaryName);
-  if (!summarySheet) {
-    summarySheet = ss.insertSheet(summaryName, 0);
-  }
-  summarySheet.clear();
-
-  var headers = [[
-    'Лист',
-    'Год',
-    'Месяц',
-    'Брутто (€)',
-    'Пенсия II ст. 2% (€)',
-    'Безработица 1.6% (€)',
-    'Подоходный 22% (€)',
-    'НЕТТО на руки (€)',
-    'Соцналог 33% (€)',
-    'Фонд зарплаты (€)',
-    'Источник ставок'
-  ]];
-
-  var rows = [];
-  var sheets = ss.getSheets();
-
-  for (var i = 0; i < sheets.length; i++) {
-    var sheet = sheets[i];
-    var name = sheet.getName();
-    if (name === summaryName) continue;
-
-    var period = parsePeriodFromSheetName_(name);
-    var bruto = extractMonthBrutoFromSheet_(sheet);
-    if (bruto <= 0) continue;
-
-    // Выбираем правила для года конкретного листа
-    var taxFreeMax = period.year <= 2025 ? 654 : (liveRates.taxFreeMax || 700);
-    var incomeTaxRate = liveRates.incomeTax || 0.22;
-    var pensionRate = 0.02;
-    var empUnempRate = liveRates.empUnemp || 0.016;
-    var socialTaxRate = liveRates.socialTax || 0.33;
-    var erUnempRate = liveRates.erUnemp || 0.008;
-
-    var pension = round2_(bruto * pensionRate);
-    var empUnemp = round2_(bruto * empUnempRate);
-
-    // Для 2025 года действует формула убывающего вычета при доходе > 1200 €
-    var effectiveTaxFree = taxFreeMax;
-    if (period.year <= 2025 && bruto > 1200) {
-      effectiveTaxFree = Math.max(0, round2_(654 - (654 / 900) * (bruto - 1200)));
-    }
-
-    var taxable = Math.max(0, bruto - pension - empUnemp - effectiveTaxFree);
-    var incomeTax = round2_(taxable * incomeTaxRate);
-    var neto = round2_(bruto - pension - empUnemp - incomeTax);
-    var socialTax = round2_(bruto * socialTaxRate);
-    var erUnemp = round2_(bruto * erUnempRate);
-    var fund = round2_(bruto + socialTax + erUnemp);
-
-    rows.push([
-      name,
-      period.year,
-      period.monthName,
-      bruto,
-      pension,
-      empUnemp,
-      incomeTax,
-      neto,
-      socialTax,
-      fund,
-      liveRates.source + ' (' + (liveRates.updatedAt || '').slice(0, 10) + ')'
-    ]);
-  }
-
-  summarySheet.getRange(1, 1, 1, headers[0].length).setValues(headers)
-    .setFontWeight('bold')
-    .setBackground('#1e3a8a')
-    .setFontColor('#ffffff');
-
-  if (rows.length > 0) {
-    summarySheet.getRange(2, 1, rows.length, headers[0].length).setValues(rows);
-    summarySheet.getRange(2, 4, rows.length, 7).setNumberFormat('#,##0.00 "€"');
-    summarySheet.getRange(2, 8, rows.length, 1).setFontWeight('bold').setBackground('#ecfdf5');
-
-    var totalRow = rows.length + 2;
-    summarySheet.getRange(totalRow, 1).setValue('ИТОГО');
-    for (var col = 4; col <= 10; col++) {
-      var colLetter = String.fromCharCode(64 + col);
-      summarySheet.getRange(totalRow, col).setFormula('=SUM(' + colLetter + '2:' + colLetter + (totalRow - 1) + ')');
-    }
-    summarySheet.getRange(totalRow, 1, 1, 10).setFontWeight('bold').setBackground('#f1f5f9');
-    summarySheet.getRange(totalRow, 4, 1, 7).setNumberFormat('#,##0.00 "€"');
-  }
-
-  summarySheet.autoResizeColumns(1, headers[0].length);
-}
-
-/**
- * Web App API (GET): отдает веб-калькулятору актуальные листы, их год/месяц, суммы и ставки с kalkulaator.ee
- */
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var rates = fetchAndCacheKalkulaatorRates_();
   var sheets = ss.getSheets();
-  var monthsList = [];
+  var months = [];
 
   for (var i = 0; i < sheets.length; i++) {
     var sheet = sheets[i];
     var name = sheet.getName();
     if (name === 'Сводка Зарплаты') continue;
-
-    var period = parsePeriodFromSheetName_(name);
-    var bruto = extractMonthBrutoFromSheet_(sheet);
-    if (period.isMonthSheet || bruto > 0) {
-      monthsList.push({
-        id: 'sheet_' + sheet.getSheetId(),
-        label: name,
-        year: period.year,
-        monthNum: period.monthNum,
-        monthName: period.monthName,
-        bruto: bruto
-      });
-    }
+    var period = parsePeriod_(name);
+    var bruto = findBruto_(sheet);
+    months.push({
+      id: 'sheet_' + sheet.getSheetId(),
+      label: name,
+      year: period.year,
+      monthNum: period.monthNum,
+      monthName: period.monthName,
+      bruto: bruto
+    });
   }
 
-  var payload = {
-    status: 'ok',
-    spreadsheetName: ss.getName(),
-    rates: rates,
-    months: monthsList
-  };
-
-  return ContentService.createTextOutput(JSON.stringify(payload))
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, months: months }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Web App API (POST): принимает расчет из веб-калькулятора и автоматически записывает его в таблицу
- */
-function doPost(e) {
-  try {
-    var data = JSON.parse(e.postData.contents);
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var targetSheet = ss.getSheetByName(data.sheetLabel);
-
-    if (targetSheet && typeof data.bruto === 'number') {
-      writeCalculationBlockToSheet_(targetSheet, data);
-    }
-    buildAutoSalarySummary_();
-
-    return ContentService.createTextOutput(JSON.stringify({ status: 'saved', label: data.sheetLabel }))
-      .setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
-  }
-}
-
-function writeCalculationBlockToSheet_(sheet, data) {
-  var lastRow = Math.max(sheet.getLastRow(), 1);
-  // Ищем существующий блок «Расчет налогов (kalkulaator.ee)» или добавляем внизу
-  var values = sheet.getRange(1, 1, lastRow, Math.min(sheet.getLastColumn() || 1, 6)).getValues();
-  var startRow = lastRow + 2;
-
-  for (var r = 0; r < values.length; r++) {
-    if (String(values[r][0]).indexOf('Расчет налогов (kalkulaator.ee)') !== -1) {
-      startRow = r + 1;
+function parsePeriod_(title) {
+  var s = String(title).toLowerCase();
+  var mList = [
+    ['янв', 1, 'Январь'], ['фев', 2, 'Февраль'], ['мар', 3, 'Март'],
+    ['апр', 4, 'Апрель'], ['май', 5, 'Май'], ['мая', 5, 'Май'],
+    ['июн', 6, 'Июнь'], ['июл', 7, 'Июль'], ['авг', 8, 'Август'],
+    ['сен', 9, 'Сентябрь'], ['окт', 10, 'Октябрь'], ['ноя', 11, 'Ноябрь'], ['дек', 12, 'Декабрь']
+  ];
+  var monthNum = 1, monthName = title;
+  for (var i = 0; i < mList.length; i++) {
+    if (s.indexOf(mList[i][0]) !== -1) {
+      monthNum = mList[i][1];
+      monthName = mList[i][2];
       break;
     }
   }
-
-  var block = [
-    ['Расчет налогов (kalkulaator.ee)', data.year + ' год · ' + (data.monthName || '')],
-    ['Брутто-зарплата (Brutopalk)', data.bruto],
-    ['Пенсия II ступени', data.pension],
-    ['Страховка от безработицы', data.empUnemp],
-    ['Подоходный налог', data.incomeTax],
-    ['НЕТТО на руки (Netopalk)', data.neto],
-    ['Фонд зарплаты (Palgafond)', data.fund]
-  ];
-
-  sheet.getRange(startRow, 1, block.length, 2).setValues(block);
-  sheet.getRange(startRow, 1, 1, 2).setFontWeight('bold').setBackground('#dbeafe');
-  sheet.getRange(startRow + 1, 2, block.length - 1, 1).setNumberFormat('#,##0.00 "€"');
-  sheet.getRange(startRow + 5, 1, 1, 2).setFontWeight('bold').setBackground('#d1fae5');
+  var y4 = s.match(/\b(20\d{2})\b/);
+  var y2 = s.match(/(?:^|[^\d])(2[5-9]|30)(?:$|[^\d])/);
+  var year = y4 ? Number(y4[1]) : (y2 ? Number('20' + y2[1]) : new Date().getFullYear());
+  return { year: year, monthNum: monthNum, monthName: monthName };
 }
 
-function extractMonthBrutoFromSheet_(sheet) {
-  var lastRow = sheet.getLastRow();
-  var lastCol = sheet.getLastColumn();
-  if (lastRow === 0 || lastCol === 0) return 0;
-
-  var values = sheet.getRange(1, 1, lastRow, lastCol).getValues();
-  for (var r = 0; r < values.length; r++) {
-    for (var c = 0; c < values[r].length; c++) {
-      var cellText = String(values[r][c]).toLowerCase().trim();
-      if (cellText.indexOf('общая сумма') !== -1 || cellText.indexOf('с премией') !== -1 || cellText.indexOf('итого') !== -1) {
+function findBruto_(sheet) {
+  var vals = sheet.getDataRange().getValues();
+  for (var r = 0; r < vals.length; r++) {
+    for (var c = 0; c < vals[r].length; c++) {
+      var txt = String(vals[r][c]).toLowerCase();
+      if (txt.indexOf('общая сумма') !== -1 || txt.indexOf('с премией') !== -1 || txt.indexOf('итого') !== -1) {
         for (var dc = 1; dc <= 3; dc++) {
-          if (c + dc < values[r].length && typeof values[r][c + dc] === 'number' && values[r][c + dc] > 0) {
-            return round2_(values[r][c + dc]);
-          }
-        }
-        if (r + 1 < values.length && typeof values[r + 1][c] === 'number' && values[r + 1][c] > 0) {
-          return round2_(values[r + 1][c]);
+          if (typeof vals[r][c + dc] === 'number' && vals[r][c + dc] > 0) return vals[r][c + dc];
         }
       }
     }
@@ -1151,117 +535,43 @@ function extractMonthBrutoFromSheet_(sheet) {
   return 0;
 }
 
-function openSalarySidebar() {
-  var sheet = SpreadsheetApp.getActiveSheet();
-  var period = parsePeriodFromSheetName_(sheet.getName());
-  var initialBruto = extractMonthBrutoFromSheet_(sheet) || 1000;
-  var taxFree = period.year <= 2025 ? 654 : 700;
-
-  var html = HtmlService.createHtmlOutput(
-    '&lt;div style="font-family:Inter,sans-serif;padding:12px;color:#0f172a;"&gt;' +
-    '&lt;h3 style="margin:0 0 4px;font-size:15px;"&gt;Калькулятор Эстонии (' + period.year + ')&lt;/h3&gt;' +
-    '&lt;p style="font-size:12px;color:#059669;margin:0 0 12px;"&gt;Лист: &lt;b&gt;' + sheet.getName() + '&lt;/b&gt; (' + period.monthName + ' ' + period.year + ')&lt;/p&gt;' +
-    '&lt;label style="font-size:12px;font-weight:600;"&gt;Брутто-зарплата (€):&lt;/label&gt;' +
-    '&lt;input id="b" type="number" step="0.01" value="' + initialBruto + '" oninput="calc()" style="width:100%;padding:8px;margin:4px 0 12px;font-size:16px;font-weight:bold;border:1px solid #cbd5e1;border-radius:8px;"&gt;' +
-    '&lt;div id="out" style="background:#f8fafc;padding:10px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;line-height:1.6;"&gt;&lt;/div&gt;' +
-    '&lt;script&gt;' +
-    'function calc(){' +
-    'var b=parseFloat(document.getElementById("b").value)||0;' +
-    'var p=Math.round(b*0.02*100)/100;' +
-    'var u=Math.round(b*0.016*100)/100;' +
-    'var t=Math.round(Math.max(0,b-p-u-' + taxFree + ')*0.22*100)/100;' +
-    'var n=Math.round((b-p-u-t)*100)/100;' +
-    'document.getElementById("out").innerHTML=' +
-    '"&lt;div&gt;Необлаг. минимум: &lt;b&gt;' + taxFree + ' €&lt;/b&gt;&lt;/div&gt;"+' +
-    '"&lt;div&gt;Пенсия II ст. (2%): &lt;b&gt;"+p.toFixed(2)+" €&lt;/b&gt;&lt;/div&gt;"+' +
-    '"&lt;div&gt;Безработица (1.6%): &lt;b&gt;"+u.toFixed(2)+" €&lt;/b&gt;&lt;/div&gt;"+' +
-    '"&lt;div&gt;Подоходный (22%): &lt;b&gt;"+t.toFixed(2)+" €&lt;/b&gt;&lt;/div&gt;"+' +
-    '"&lt;hr style=\'border:none;border-top:1px solid #e2e8f0;margin:6px 0\'&gt;"+' +
-    '"&lt;div style=\'color:#059669;font-size:15px\'&gt;Нетто на руки: &lt;b&gt;"+n.toFixed(2)+" €&lt;/b&gt;&lt;/div&gt;";' +
-    '} calc();' +
-    '&lt;/script&gt;&lt;/div&gt;'
-  ).setTitle('Калькулятор зарплаты');
-
-  SpreadsheetApp.getUi().showSidebar(html);
-}
-
-function round2_(num) {
-  return Math.round((num + Number.EPSILON) * 100) / 100;
+function buildSalarySummary_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var out = ss.getSheetByName('Сводка Зарплаты') || ss.insertSheet('Сводка Зарплаты', 0);
+  out.clear();
+  out.appendRow(['Лист', 'Год', 'Месяц', 'Брутто (€)', 'Пенсия 2% (€)', 'Безработица 1.6% (€)', 'Подоходный 22% (€)', 'Нетто (€)']);
+  ss.getSheets().forEach(function(sh) {
+    if (sh.getName() === 'Сводка Зарплаты') return;
+    var p = parsePeriod_(sh.getName());
+    var b = findBruto_(sh);
+    if (b > 0) {
+      var pen = Math.round(b * 0.02 * 100) / 100;
+      var un = Math.round(b * 0.016 * 100) / 100;
+      var tf = p.year <= 2025 ? 654 : 700;
+      var inc = Math.round(Math.max(0, b - pen - un - tf) * 0.22 * 100) / 100;
+      var net = Math.round((b - pen - un - inc) * 100) / 100;
+      out.appendRow([sh.getName(), p.year, p.monthName, b, pen, un, inc, net]);
+    }
+  });
 }</pre>
-                </div>
-            </div>
         </div>
-
     </main>
 
-    <!-- Подвал -->
-    <footer class="border-t border-slate-200/80 bg-white mt-12">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-            <p>Автоматическая синхронизация периода (год/месяц) из Google Таблицы «Работа № 2» и ставок с kalkulaator.ee.</p>
-            <p>Округление до центов (0,01 €) производится по стандартным бухгалтерским правилам Эстонии.</p>
-        </div>
-    </footer>
-
-    <!-- Всплывающее уведомление (Toast) -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 hidden">
-        <div class="toast-enter flex items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm font-medium">
-            <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
-                </svg>
-            </span>
-            <span id="toast-message">Выполнено</span>
+        <div class="toast-enter bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium">
+            <span id="toast-message">Готово</span>
         </div>
     </div>
 
     <script>
-        // =========================================================================
-        // 1. СПРАВОЧНИК НАЛОГОВЫХ СТАВОК ЭСТОНИИ ПО ГОДАМ И СИНХРОНИЗАЦИЯ С KALKULAATOR.EE
-        // =========================================================================
+        // Налоговые профили Эстонии по годам
         const ESTONIA_TAX_PROFILES = {
-            2025: {
-                year: 2025,
-                incomeTax: 0.22,
-                socialTax: 0.33,
-                minSocialBase: 820.00,
-                empUnemp: 0.016,
-                erUnemp: 0.008,
-                defaultTaxFree: 654.00,
-                pensionerTaxFree: 776.00,
-                regressiveTaxFree: true,
-                source: 'Справочник Эстонии 2025'
-            },
-            2026: {
-                year: 2026,
-                incomeTax: 0.22,
-                socialTax: 0.33,
-                minSocialBase: 886.00,
-                empUnemp: 0.016,
-                erUnemp: 0.008,
-                defaultTaxFree: 700.00,
-                pensionerTaxFree: 776.00,
-                regressiveTaxFree: false,
-                source: 'kalkulaator.ee (2026)'
-            },
-            2027: {
-                year: 2027,
-                incomeTax: 0.22,
-                socialTax: 0.33,
-                minSocialBase: 920.00,
-                empUnemp: 0.016,
-                erUnemp: 0.008,
-                defaultTaxFree: 700.00,
-                pensionerTaxFree: 776.00,
-                regressiveTaxFree: false,
-                source: 'kalkulaator.ee (2027)'
-            }
+            2025: { year: 2025, incomeTax: 0.22, socialTax: 0.33, minSocialBase: 820, empUnemp: 0.016, erUnemp: 0.008, defaultTaxFree: 654, pensionerTaxFree: 776 },
+            2026: { year: 2026, incomeTax: 0.22, socialTax: 0.33, minSocialBase: 886, empUnemp: 0.016, erUnemp: 0.008, defaultTaxFree: 700, pensionerTaxFree: 776 },
+            2027: { year: 2027, incomeTax: 0.22, socialTax: 0.33, minSocialBase: 886, empUnemp: 0.016, erUnemp: 0.008, defaultTaxFree: 700, pensionerTaxFree: 776 }
         };
 
-        let activeTaxRates = { ...ESTONIA_TAX_PROFILES[2026] };
-
-        // =========================================================================
-        // 2. ПАРСЕР ГОДА И МЕСЯЦА ИЗ НАЗВАНИЯ ЛИСТА GOOGLE ТАБЛИЦЫ
-        // =========================================================================
+        // Словарь месяцев для распознавания названий листов
         const MONTH_DICTIONARY = [
             { num: 1, name: 'Январь', keys: ['янв', 'jan', 'jaan'] },
             { num: 2, name: 'Февраль', keys: ['фев', 'feb', 'veeb'] },
@@ -1277,995 +587,397 @@ function round2_(num) {
             { num: 12, name: 'Декабрь', keys: ['дек', 'dec', 'dets'] }
         ];
 
+        // Определение года и месяца по названию листа
         function parsePeriodFromLabel(label) {
             const lower = String(label || '').toLowerCase().trim();
             let detectedMonth = null;
-
             for (const m of MONTH_DICTIONARY) {
                 if (m.keys.some(k => lower.includes(k))) {
                     detectedMonth = m;
                     break;
                 }
             }
-
-            const match4 = lower.match(/\b(202[5-9]|2030)\b/);
-            const match2 = lower.match(/(?:^|[^\d.])(2[5-9]|30)(?:$|[^\d.])/);
+            const match4 = lower.match(/\b(20\d{2})\b/);
+            const match2 = lower.match(/(?:^|[^\d])(2[5-9]|30)(?:$|[^\d])/);
             let detectedYear = new Date().getFullYear();
-
-            if (match4) {
-                detectedYear = Number(match4[1]);
-            } else if (match2) {
-                detectedYear = Number('20' + match2[1]);
-            }
+            if (match4) detectedYear = Number(match4[1]);
+            else if (match2) detectedYear = Number('20' + match2[1]);
 
             return {
                 year: detectedYear,
-                monthNum: detectedMonth ? detectedMonth.num : (new Date().getMonth() + 1),
-                monthName: detectedMonth ? detectedMonth.name : label,
-                recognized: detectedMonth !== null
+                monthNum: detectedMonth ? detectedMonth.num : 1,
+                monthName: detectedMonth ? detectedMonth.name : label
             };
         }
 
+        // Стартовый список листов без выдуманных зарплат (0.00 до синхронизации или ввода)
         let sheetMonthsData = [
-            { id: 'jan26', label: 'Янв26', bruto: 927.79 },
-            { id: 'mar26', label: 'марта 26', bruto: 715.60 },
-            { id: 'apr26', label: 'апрель 26', bruto: 793.08 },
-            { id: 'may26', label: 'май 26', bruto: 1185.19 },
-            { id: 'jun26', label: 'июнь 26', bruto: 795.60 },
-            { id: 'jul26', label: 'июль 26', bruto: 1140.51 },
-            { id: 'aug26', label: 'август 26', bruto: 608.94 },
-            { id: 'sep26', label: 'сентябрь 26', bruto: 43.00 },
-            { id: 'oct26', label: 'октябрь 26', bruto: 752.60 },
-            { id: 'nov26', label: 'ноябрь 26', bruto: 1435.91 },
-            { id: 'dec26', label: 'декабрь 26', bruto: 1177.50 },
-            { id: 'jan27', label: 'Янв27', bruto: 1177.50 }
+            { id: 'jan27', label: 'январь 2027', bruto: 0.00 }
         ].map(item => ({ ...item, ...parsePeriodFromLabel(item.label) }));
 
+        // Единое состояние калькулятора
         const state = {
             mode: 'bruto',
-            amount: 1177.50,
-            selectedMonthId: 'dec26',
+            amount: 0.00,
+            selectedMonthId: 'jan27',
             yearMode: 'auto',
-            activeYear: 2026,
-            activeMonthName: 'Декабрь',
+            activeYear: 2027,
+            activeMonthName: 'Январь',
             useTaxFree: true,
             taxFreeAmount: 700,
             pensionRate: 2,
             hasEmpUnemp: true,
-            hasErUnemp: true,
-            useMinSocial: false
+            hasErUnemp: true
         };
 
-        // =========================================================================
-        // 3. СИНХРОНИЗАЦИЯ АКТУАЛЬНЫХ СТАВОК С KALKULAATOR.EE
-        // =========================================================================
-        async function syncRatesFromKalkulaator(manualTrigger = false) {
-            const targetUrl = 'https://www.kalkulaator.ee/ru/kalkulyator-zarplaty';
-            const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+        let activeTaxRates = { ...ESTONIA_TAX_PROFILES[2027] };
 
-            const syncTextEl = document.getElementById('kalkulaator-sync-text');
-            const lastCheckedEl = document.getElementById('kalkulaator-last-checked');
-            const spinnerEl = document.getElementById('sync-kalk-spinner');
+        function round2(n) {
+            return Math.round((n + Number.EPSILON) * 100) / 100;
+        }
 
-            if (spinnerEl) spinnerEl.classList.add('animate-spin');
-            if (syncTextEl) syncTextEl.textContent = 'Проверка обновлений kalkulaator.ee...';
-
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 7000);
-                const resp = await fetch(proxyUrl, { signal: controller.signal });
-                clearTimeout(timeoutId);
-
-                if (!resp.ok) throw new Error('Proxy response error');
-                const data = await resp.json();
-                const html = data.contents || '';
-
-                if (html.length > 500) {
-                    const taxFreeMatch = html.match(/необлагаем[а-я\s]*минимум[^0-9]{0,50}(\d{3,4})/i) ||
-                                         html.match(/maksuvaba[^0-9]{0,50}(\d{3,4})/i);
-                    const incomeMatch = html.match(/подоходн[а-я\s]*налог[^0-9]{0,35}(\d{2})%/i);
-                    const socialMatch = html.match(/социальн[а-я\s]*налог[^0-9]{0,35}(\d{2})%/i);
-                    const minSocialBaseMatch = html.match(/(\d{3,4})\s*(?:€|евро)[^.]{0,70}социальн/i);
-
-                    const currentYearProfile = ESTONIA_TAX_PROFILES[state.activeYear] || ESTONIA_TAX_PROFILES[2026];
-
-                    if (taxFreeMatch && Number(taxFreeMatch[1]) >= 500 && Number(taxFreeMatch[1]) <= 1200) {
-                        currentYearProfile.defaultTaxFree = Number(taxFreeMatch[1]);
-                    }
-                    if (incomeMatch && Number(incomeMatch[1]) >= 15 && Number(incomeMatch[1]) <= 35) {
-                        currentYearProfile.incomeTax = Number(incomeMatch[1]) / 100;
-                    }
-                    if (socialMatch && Number(socialMatch[1]) >= 25 && Number(socialMatch[1]) <= 40) {
-                        currentYearProfile.socialTax = Number(socialMatch[1]) / 100;
-                    }
-                    if (minSocialBaseMatch && Number(minSocialBaseMatch[1]) >= 700 && Number(minSocialBaseMatch[1]) <= 1500) {
-                        currentYearProfile.minSocialBase = Number(minSocialBaseMatch[1]);
-                    }
-
-                    currentYearProfile.source = 'kalkulaator.ee (онлайн)';
-                    applyTaxProfileForYear(state.activeYear, false);
-
-                    const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-                    localStorage.setItem('kalkulaator_last_sync', JSON.stringify({
-                        timestamp: Date.now(),
-                        timeStr,
-                        profiles: ESTONIA_TAX_PROFILES
-                    }));
-
-                    if (syncTextEl) syncTextEl.textContent = 'Актуальные ставки с kalkulaator.ee загружены';
-                    if (lastCheckedEl) lastCheckedEl.textContent = `Последняя проверка kalkulaator.ee: сегодня в ${timeStr} (ставки актуальны)`;
-                    if (manualTrigger) showToast('Налоговые ставки успешно обновлены с kalkulaator.ee');
-                } else {
-                    throw new Error('Empty HTML');
-                }
-            } catch (err) {
-                const timeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
-                if (syncTextEl) syncTextEl.textContent = `Ставки Эстонии ${state.activeYear} (резерв kalkulaator.ee)`;
-                if (lastCheckedEl) lastCheckedEl.textContent = `Проверка в ${timeStr}: применены актуальные ставки Эстонии на ${state.activeYear} год`;
-                if (manualTrigger) showToast(`Применены актуальные ставки Эстонии на ${state.activeYear} год`);
-            } finally {
-                if (spinnerEl) spinnerEl.classList.remove('animate-spin');
-            }
+        function formatCurrency(v) {
+            const num = Number.isFinite(v) ? v : 0;
+            return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
         }
 
         function applyTaxProfileForYear(year, shouldRecalc = true) {
-            const numericYear = Number(year) || 2026;
-            state.activeYear = numericYear;
-
-            const profile = ESTONIA_TAX_PROFILES[numericYear] || {
-                ...ESTONIA_TAX_PROFILES[2026],
-                year: numericYear,
-                source: `kalkulaator.ee (${numericYear})`
-            };
-            activeTaxRates = { ...profile };
-
+            const y = Number(year) || 2027;
+            state.activeYear = y;
+            activeTaxRates = { ...(ESTONIA_TAX_PROFILES[y] || { ...ESTONIA_TAX_PROFILES[2027], year: y }) };
             state.taxFreeAmount = activeTaxRates.defaultTaxFree;
             const tfInput = document.getElementById('tax-free-amount');
-            if (tfInput && state.useTaxFree) {
-                tfInput.value = activeTaxRates.defaultTaxFree;
-            }
+            if (tfInput && state.useTaxFree) tfInput.value = activeTaxRates.defaultTaxFree;
 
-            const minSocialEur = round2(activeTaxRates.minSocialBase * activeTaxRates.socialTax);
-            const incomePct = Math.round(activeTaxRates.incomeTax * 100);
-            const socialPct = Math.round(activeTaxRates.socialTax * 100);
-            const empUnempPct = (activeTaxRates.empUnemp * 100).toFixed(1).replace('.', ',');
-            const erUnempPct = (activeTaxRates.erUnemp * 100).toFixed(1).replace('.', ',');
-
-            document.getElementById('active-tax-year-badge').textContent = `${numericYear} год`;
-            document.getElementById('tax-settings-title').textContent = `2. Налоговые параметры и вычеты (${numericYear})`;
-            document.getElementById('btn-tf-standard').textContent = `Стандарт ${activeTaxRates.defaultTaxFree} €`;
-            document.getElementById('btn-tf-pension').textContent = `Пенс. ${activeTaxRates.pensionerTaxFree} €`;
-
-            document.getElementById('tax-free-description').textContent = activeTaxRates.regressiveTaxFree
-                ? `Maksuvaba tulu — в ${numericYear} г. до ${activeTaxRates.defaultTaxFree} €/мес (убывает при доходе от 1 200 до 2 100 €)`
-                : `Maksuvaba tulu — в ${numericYear} г. единый максимум ${activeTaxRates.defaultTaxFree} €/мес (${activeTaxRates.pensionerTaxFree} €/мес для пенсионеров)`;
-
-            document.getElementById('tax-rules-summary').innerHTML =
-                `Подоходный налог <strong class="text-brand-700">${incomePct}%</strong>, ` +
-                (activeTaxRates.regressiveTaxFree
-                    ? `необлагаемый минимум до <strong class="text-emerald-700">${activeTaxRates.defaultTaxFree} €</strong> (убывающий), `
-                    : `единый необлагаемый минимум до <strong class="text-emerald-700">${activeTaxRates.defaultTaxFree} € / мес</strong>, `) +
-                `II ступень <strong>0%/2%/4%/6%</strong>, соцналог <strong>${socialPct}%</strong> (мин. ставка <strong>${minSocialEur.toFixed(2).replace('.', ',')} €</strong> при базе ${activeTaxRates.minSocialBase} €).`;
-
-            document.getElementById('label-emp-unemp-rate').textContent = `Страховка от безработицы работника (${empUnempPct}%)`;
-            document.getElementById('label-er-unemp-rate').textContent = `Страховка от безработицы работодателя (${erUnempPct}%)`;
-            document.getElementById('label-min-social-title').textContent = `Учитывать минимальную обязанность по соцналогу (${minSocialEur.toFixed(2).replace('.', ',')} € / мес)`;
-            document.getElementById('label-min-social-desc').textContent = `В ${numericYear} году месячная ставка для мин. соцналога составляет ${activeTaxRates.minSocialBase} € (${socialPct}% = ${minSocialEur.toFixed(2).replace('.', ',')} €)`;
-            document.getElementById('label-income-tax-year').textContent = `Ставка подоходного налога (Tulumaks) в ${numericYear} году:`;
-            document.getElementById('badge-income-tax-rate').textContent = `${incomePct}%`;
-
-            document.getElementById('detail-social-label').textContent = `Социальный налог (${socialPct}%)`;
-            document.getElementById('detail-er-unemp-label').textContent = `Страхование от безработицы (${erUnempPct}%)`;
-            document.getElementById('detail-emp-unemp-label').textContent = `Страхование от безработицы (${empUnempPct}%)`;
-            document.getElementById('detail-income-tax-label').textContent = `Подоходный налог (${incomePct}%)`;
-
-            updatePeriodBadges();
+            document.getElementById('active-tax-year-badge').textContent = `${y} год`;
+            document.getElementById('tax-settings-title').textContent = `2. Налоговые параметры (${y})`;
+            document.getElementById('header-period-text').textContent = `Эстония · ${state.activeMonthName} ${y}`;
+            document.getElementById('detected-period-pill').textContent = `Распознано: ${state.activeMonthName} ${y}`;
+            document.getElementById('sheet-selected-name').textContent = `${state.activeMonthName} ${y}`;
             if (shouldRecalc) recalculate();
         }
 
-        function handleYearModeChange(modeValue) {
-            state.yearMode = modeValue;
-            if (modeValue === 'auto') {
-                const selected = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-                const autoYear = selected ? selected.year : new Date().getFullYear();
-                applyTaxProfileForYear(autoYear, true);
-                showToast(`Включено авто-определение года из таблицы (${autoYear} г.)`);
+        function handleYearModeChange(val) {
+            state.yearMode = val;
+            if (val === 'auto') {
+                const sel = sheetMonthsData.find(m => m.id === state.selectedMonthId);
+                applyTaxProfileForYear(sel ? sel.year : 2027, true);
             } else {
-                applyTaxProfileForYear(Number(modeValue), true);
-                showToast(`Установлен налоговый режим на ${modeValue} год`);
+                applyTaxProfileForYear(Number(val), true);
             }
         }
 
-        function updatePeriodBadges() {
-            const periodLabel = `${state.activeMonthName} ${state.activeYear}`;
-            document.getElementById('header-period-text').textContent = `Эстония · ${periodLabel}`;
-            document.getElementById('detected-period-pill').textContent = `Распознано: ${periodLabel}`;
-            document.getElementById('sheet-selected-name').textContent = periodLabel;
-
-            const quickBrutoInput = document.getElementById('sheet-quick-bruto');
-            if (quickBrutoInput && document.activeElement !== quickBrutoInput) {
-                const selected = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-                quickBrutoInput.value = selected ? Number(selected.bruto).toFixed(2) : Number(state.amount || 0).toFixed(2);
-            }
-        }
-
-        function setDataSourceIndicator(isLiveFromSheet, detailText) {
-            const pill = document.getElementById('sheet-connection-pill');
-            const banner = document.getElementById('data-source-banner');
-            const dot = document.getElementById('data-source-dot');
-            const textEl = document.getElementById('data-source-text');
-
-            if (isLiveFromSheet) {
-                if (pill) pill.textContent = 'Онлайн Google Таблица';
-                if (banner) banner.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80 text-xs text-emerald-950';
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
-                if (textEl) textEl.innerHTML = detailText || '<strong>Источник:</strong> живая синхронизация с Google Таблицей «Работа № 2» (год, месяц и брутто загружены автоматически).';
-            } else {
-                if (pill) pill.textContent = 'Локальные данные «Работа № 2»';
-                if (banner) banner.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-950';
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-500 shrink-0';
-                if (textEl) textEl.innerHTML = detailText || '<strong>Источник:</strong> встроенные данные таблицы «Работа № 2» (включая <strong>Янв27</strong>) — для живого чтения приватной таблицы подключите Web App URL.';
-            }
-        }
-
-        function toggleAddMonthForm() {
-            const panel = document.getElementById('add-month-panel');
-            if (!panel) return;
-            panel.classList.toggle('hidden');
-            if (!panel.classList.contains('hidden')) {
-                const labelInput = document.getElementById('new-month-label');
-                const brutoInput = document.getElementById('new-month-bruto');
-                if (labelInput && !labelInput.value) labelInput.value = 'Фев27';
-                if (brutoInput && !brutoInput.value) brutoInput.value = '1200';
-                labelInput?.focus();
-            }
-        }
-
-        function addCustomMonthToSheet() {
-            const labelInput = document.getElementById('new-month-label');
-            const brutoInput = document.getElementById('new-month-bruto');
-            const rawLabel = (labelInput?.value || '').trim();
-            const rawBruto = parseFloat(String(brutoInput?.value || '0').replace(',', '.'));
-
-            if (!rawLabel) {
-                showToast('Введите название листа, например: Фев27');
-                return;
-            }
-            const cleanBruto = isNaN(rawBruto) || rawBruto < 0 ? 0 : round2(rawBruto);
-            const period = parsePeriodFromLabel(rawLabel);
-            const newId = `custom_${Date.now()}`;
-
-            sheetMonthsData.push({
-                id: newId,
-                label: rawLabel,
-                ...period,
-                bruto: cleanBruto
-            });
-
-            renderSheetMonthsDropdown();
-            selectSheetMonth(newId, false);
-            labelInput.value = '';
-            brutoInput.value = '';
-            document.getElementById('add-month-panel')?.classList.add('hidden');
-            showToast(`Добавлен лист «${rawLabel}» (${period.monthName} ${period.year}): ${formatCurrency(cleanBruto)}`);
-        }
-
-        function updateSelectedMonthBruto(valueStr) {
-            const num = parseFloat(String(valueStr).replace(',', '.'));
-            const cleanVal = isNaN(num) || num < 0 ? 0 : round2(num);
-            const found = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-            if (found) {
-                found.bruto = cleanVal;
-                renderSheetMonthsDropdown();
-                const select = document.getElementById('sheet-month-select');
-                if (select) select.value = found.id;
-            }
-            setMode('bruto');
-            setAmount(cleanVal);
-            updateSheetSummaryStats();
-        }
-
-        // =========================================================================
-        // 4. РАБОТА С GOOGLE ТАБЛИЦЕЙ «РАБОТА № 2» (АВТО-ОПРЕДЕЛЕНИЕ ПЕРИОДА)
-        // =========================================================================
         function renderSheetMonthsDropdown() {
             const select = document.getElementById('sheet-month-select');
             if (!select) return;
             select.innerHTML = '';
-
             sheetMonthsData.forEach(item => {
                 const opt = document.createElement('option');
                 opt.value = item.id;
                 opt.textContent = `${item.label} (${item.monthName} ${item.year}) — ${formatCurrency(item.bruto)}`;
-                if (item.id === state.selectedMonthId) {
-                    opt.selected = true;
-                }
+                if (item.id === state.selectedMonthId) opt.selected = true;
                 select.appendChild(opt);
             });
-
-            const customOpt = document.createElement('option');
-            customOpt.value = 'custom';
-            customOpt.textContent = 'Ручной ввод суммы...';
-            if (state.selectedMonthId === 'custom') {
-                customOpt.selected = true;
-            }
-            select.appendChild(customOpt);
-
-            updateSheetSummaryStats();
+            updateSheetStats();
         }
 
-        function updateSheetSummaryStats() {
-            const yearItems = sheetMonthsData.filter(m => m.year === state.activeYear);
-            const listForStats = yearItems.length > 0 ? yearItems : sheetMonthsData;
-
-            const total = listForStats.reduce((acc, item) => acc + (Number(item.bruto) || 0), 0);
-            const avg = listForStats.length > 0 ? total / listForStats.length : 0;
-
+        function updateSheetStats() {
+            const sameYear = sheetMonthsData.filter(m => m.year === state.activeYear);
+            const list = sameYear.length ? sameYear : sheetMonthsData;
+            const sum = list.reduce((a, b) => a + (Number(b.bruto) || 0), 0);
+            const avg = list.length ? sum / list.length : 0;
             document.getElementById('sheet-year-total-label').textContent = `Всего за ${state.activeYear} (Брутто)`;
-            document.getElementById('sheet-year-total').textContent = formatCurrency(total);
-            document.getElementById('sheet-year-avg-label').textContent = `Средняя (${listForStats.length} мес.)`;
+            document.getElementById('sheet-year-total').textContent = formatCurrency(sum);
+            document.getElementById('sheet-year-avg-label').textContent = `Средняя (${list.length} мес.)`;
             document.getElementById('sheet-year-avg').textContent = formatCurrency(avg);
         }
 
-        function selectSheetMonth(monthId, silent = false) {
-            state.selectedMonthId = monthId;
-            const selectEl = document.getElementById('sheet-month-select');
-            if (selectEl) selectEl.value = monthId;
-
-            const found = sheetMonthsData.find(m => m.id === monthId);
+        function selectSheetMonth(id, silent = false) {
+            state.selectedMonthId = id;
+            const found = sheetMonthsData.find(m => m.id === id);
             if (found) {
                 state.activeMonthName = found.monthName;
-                if (state.yearMode === 'auto') {
-                    applyTaxProfileForYear(found.year, false);
-                } else {
-                    updatePeriodBadges();
-                }
-                const quickBrutoInput = document.getElementById('sheet-quick-bruto');
-                if (quickBrutoInput) quickBrutoInput.value = Number(found.bruto).toFixed(2);
-
+                if (state.yearMode === 'auto') applyTaxProfileForYear(found.year, false);
+                const qb = document.getElementById('sheet-quick-bruto');
+                if (qb) qb.value = Number(found.bruto).toFixed(2);
                 setMode('bruto');
                 setAmount(found.bruto);
-                if (!silent) {
-                    showToast(`Выбран лист «${found.label}» (${found.monthName} ${found.year}): ${formatCurrency(found.bruto)}`);
-                }
+                if (!silent) showToast(`Выбран лист «${found.label}» (${found.monthName} ${found.year})`);
             }
-            updateSheetSummaryStats();
+            updateSheetStats();
         }
 
-        function autoSelectCurrentMonthFromSystem() {
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth() + 1;
+        function updateSelectedMonthBruto(valStr) {
+            const num = parseFloat(String(valStr).replace(',', '.'));
+            const clean = isNaN(num) || num < 0 ? 0 : round2(num);
+            const found = sheetMonthsData.find(m => m.id === state.selectedMonthId);
+            if (found) found.bruto = clean;
+            renderSheetMonthsDropdown();
+            setMode('bruto');
+            setAmount(clean);
+        }
 
-            let match = sheetMonthsData.find(m => m.year === currentYear && m.monthNum === currentMonth);
-            if (!match) {
-                const sameYear = sheetMonthsData.filter(m => m.year === currentYear);
-                match = sameYear.length > 0 ? sameYear[sameYear.length - 1] : sheetMonthsData[sheetMonthsData.length - 1];
-            }
+        function toggleAddMonthForm() {
+            document.getElementById('add-month-panel')?.classList.toggle('hidden');
+        }
 
-            if (match) {
-                const select = document.getElementById('sheet-month-select');
-                if (select) select.value = match.id;
-                selectSheetMonth(match.id, true);
-            }
+        function addCustomMonthToSheet() {
+            const label = (document.getElementById('new-month-label')?.value || '').trim();
+            const bruto = parseFloat(String(document.getElementById('new-month-bruto')?.value || '0').replace(',', '.'));
+            if (!label) return showToast('Введите название листа, например: февраль 2027');
+            const id = 'm_' + Date.now();
+            sheetMonthsData.push({ id, label, ...parsePeriodFromLabel(label), bruto: isNaN(bruto) ? 0 : round2(bruto) });
+            renderSheetMonthsDropdown();
+            selectSheetMonth(id, false);
+            document.getElementById('add-month-panel')?.classList.add('hidden');
         }
 
         function toggleSyncPanel() {
-            const panel = document.getElementById('sync-panel');
-            panel.classList.toggle('hidden');
+            document.getElementById('sync-panel')?.classList.toggle('hidden');
         }
 
-        async function syncFromGoogleSheetUrl(manualTrigger = false) {
-            const inputEl = document.getElementById('sheet-url-input');
-            const rawUrl = inputEl ? inputEl.value.trim() : '';
-            const statusMsg = document.getElementById('sync-status-msg');
+        // Безопасный разбор строк или CSV без подхвата заголовков и лишних сумм
+        function isHeaderOrSummaryLabel(label) {
+            const l = String(label || '').trim().toLowerCase();
+            if (!l) return true;
+            return ['дата', 'date', 'итого', 'всего', 'total', 'сумма', 'месяц', 'год', 'брутто', 'нетто'].includes(l);
+        }
 
-            if (!rawUrl) {
-                if (manualTrigger) showToast('Введите Web App URL или ссылку на Google Таблицу');
-                return;
-            }
+        function importFromPastedText() {
+            const raw = document.getElementById('quick-paste-textarea')?.value || '';
+            const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const parsedItems = [];
 
-            localStorage.setItem('work2_sheet_url', rawUrl);
-
-            let fetchUrl = rawUrl;
-            const sheetIdMatch = rawUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-            if (sheetIdMatch && !rawUrl.includes('export?format=csv') && !rawUrl.includes('script.google.com')) {
-                const gidMatch = rawUrl.match(/gid=([0-9]+)/);
-                const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : '';
-                fetchUrl = `https://docs.google.com/spreadsheets/d/${sheetIdMatch[1]}/export?format=csv${gidParam}`;
-            }
-
-            if (statusMsg) {
-                statusMsg.textContent = 'Синхронизация с Google Таблицей «Работа № 2»...';
-                statusMsg.className = 'text-[11px] text-brand-600 font-medium mt-1.5';
-            }
-
-            try {
-                const response = await fetch(fetchUrl);
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                const text = await response.text();
-
-                let parsedMonths = [];
-                if (text.trim().startsWith('[') || text.trim().startsWith('{')) {
-                    const json = JSON.parse(text);
-                    const arr = Array.isArray(json) ? json : (json.months || []);
-                    parsedMonths = arr.map((row, idx) => {
-                        const label = String(row.label || row.month || row.name || `Лист ${idx + 1}`);
-                        const period = parsePeriodFromLabel(label);
-                        return {
-                            id: row.id || `sync_${idx}`,
+            lines.forEach((line, i) => {
+                const parts = line.split(/\t|;|,(?=\s*\d)/).map(p => p.trim()).filter(Boolean);
+                if (parts.length >= 2) {
+                    const label = parts[0];
+                    if (isHeaderOrSummaryLabel(label)) return;
+                    const val = parseFloat(parts[parts.length - 1].replace(/\s|€/g, '').replace(',', '.'));
+                    if (label && Number.isFinite(val) && val >= 0) {
+                        parsedItems.push({
+                            id: 'imp_' + Date.now() + '_' + i,
                             label,
-                            year: row.year || period.year,
-                            monthNum: row.monthNum || period.monthNum,
-                            monthName: row.monthName || period.monthName,
-                            bruto: parseFloat(String(row.bruto || row.amount || row.sum || 0).replace(',', '.')) || 0
-                        };
-                    }).filter(r => r.bruto > 0 || r.monthNum > 0);
-                } else {
-                    const lines = text.split(/\r?\n/).filter(Boolean);
-                    lines.forEach((line, idx) => {
-                        const parts = line.split(/[,;\t]/);
-                        if (parts.length >= 2) {
-                            const name = parts[0].replace(/^"|"$/g, '').trim();
-                            const numStr = parts[1].replace(/^"|"$/g, '').replace(/\s|€/g, '').replace(',', '.');
-                            const val = parseFloat(numStr);
-                            if (name && !isNaN(val) && val > 0) {
-                                const period = parsePeriodFromLabel(name);
-                                parsedMonths.push({
-                                    id: `csv_${idx}`,
-                                    label: name,
-                                    ...period,
-                                    bruto: round2(val)
-                                });
-                            }
-                        }
-                    });
-                }
-
-                if (parsedMonths.length > 0) {
-                    sheetMonthsData = parsedMonths;
-                    renderSheetMonthsDropdown();
-                    autoSelectCurrentMonthFromSystem();
-                    setDataSourceIndicator(true, `<strong>Источник:</strong> онлайн-синхронизация с Google Таблицей («Работа № 2») — загружено листов: <strong>${parsedMonths.length}</strong>.`);
-                    if (statusMsg) {
-                        statusMsg.textContent = `Синхронизировано листов из «Работа № 2»: ${parsedMonths.length}. Год и месяц определены автоматически.`;
-                        statusMsg.className = 'text-[11px] text-emerald-700 font-medium mt-1.5';
+                            ...parsePeriodFromLabel(label),
+                            bruto: round2(val)
+                        });
                     }
-                    if (manualTrigger) showToast(`Загружено листов из таблицы: ${parsedMonths.length}`);
-                } else {
-                    throw new Error('Нет данных');
-                }
-            } catch (err) {
-                setDataSourceIndicator(false);
-                if (statusMsg) {
-                    statusMsg.textContent = 'Используются встроенные данные «Работа № 2» (включая Янв27). Чтобы подтягивать данные напрямую из вашей таблицы без ограничений доступа, разверните Web App во вкладке «Авто-скрипт Таблицы» и вставьте его URL сюда.';
-                    statusMsg.className = 'text-[11px] text-slate-500 mt-1.5';
-                }
-                if (manualTrigger) showToast('Используются встроенные данные «Работа № 2» (включая Янв27)');
-            }
-        }
-
-        async function pushCalculationToGoogleSheet(manualTrigger = false) {
-            if (!lastResult) return;
-            const rawUrl = document.getElementById('sheet-url-input').value.trim();
-            const selected = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-            const sheetLabel = selected ? selected.label : `${state.activeMonthName} ${String(state.activeYear).slice(-2)}`;
-
-            const payload = {
-                sheetLabel,
-                year: state.activeYear,
-                monthName: state.activeMonthName,
-                ...lastResult
-            };
-
-            if (rawUrl.includes('script.google.com/macros/s/')) {
-                try {
-                    await fetch(rawUrl, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (manualTrigger) {
-                        showToast(`Данные для «${sheetLabel}» отправлены в Google Таблицу «Работа № 2»!`);
-                    }
-                    return;
-                } catch (err) {
-                    if (manualTrigger) showToast('Ошибка отправки в Web App, строка скопирована в буфер');
-                }
-            }
-
-            copyForGoogleSheets();
-            if (manualTrigger) {
-                showToast(`Строка для «${sheetLabel}» скопирована — вставьте в таблицу через Ctrl+V`);
-            }
-        }
-
-        function switchMainView(viewName) {
-            const calcView = document.getElementById('view-calculator');
-            const intView = document.getElementById('view-integration');
-            const calcBtn = document.getElementById('nav-calc-btn');
-            const intBtn = document.getElementById('nav-script-btn');
-
-            if (viewName === 'calculator') {
-                calcView.classList.remove('hidden');
-                intView.classList.add('hidden');
-                calcBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-xs transition-all cursor-pointer';
-                intBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer flex items-center gap-1.5';
-            } else {
-                calcView.classList.add('hidden');
-                intView.classList.remove('hidden');
-                intBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-emerald-700 shadow-xs transition-all cursor-pointer flex items-center gap-1.5';
-                calcBtn.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-            }
-        }
-
-        function copyForGoogleSheets() {
-            if (!lastResult) return;
-            const r = lastResult;
-            const selected = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-            const monthLabel = selected ? selected.label : `${state.activeMonthName} ${state.activeYear}`;
-
-            const rowValues = [
-                monthLabel,
-                state.activeYear,
-                r.bruto.toFixed(2).replace('.', ','),
-                r.pension.toFixed(2).replace('.', ','),
-                r.empUnemp.toFixed(2).replace('.', ','),
-                r.incomeTax.toFixed(2).replace('.', ','),
-                r.neto.toFixed(2).replace('.', ','),
-                r.socialTax.toFixed(2).replace('.', ','),
-                r.fund.toFixed(2).replace('.', ',')
-            ].join('\t');
-
-            copyTextToClipboard(rowValues, 'Строка для Google Таблицы скопирована (вставьте через Ctrl+V)');
-        }
-
-        function copyAppsScriptCode() {
-            const codeEl = document.getElementById('apps-script-code');
-            if (!codeEl) return;
-            copyTextToClipboard(codeEl.textContent, 'Код Code.gs скопирован в буфер обмена');
-        }
-
-        function copyTextToClipboard(text, successMessage) {
-            const textArea = document.createElement('textarea');
-            textArea.value = text;
-            textArea.style.position = 'fixed';
-            textArea.style.left = '-9999px';
-            document.body.appendChild(textArea);
-            textArea.select();
-            try {
-                document.execCommand('copy');
-                showToast(successMessage);
-            } catch (err) {
-                showToast('Не удалось скопировать текст');
-            }
-            document.body.removeChild(textArea);
-        }
-
-        // =========================================================================
-        // 5. ЯДРО НАЛОГОВЫХ РАСЧЕТОВ (С ПОДДЕРЖКОЙ ПРАВИЛ 2025 / 2026 / 2027+)
-        // =========================================================================
-        function round2(num) {
-            return Math.round((num + Number.EPSILON) * 100) / 100;
-        }
-
-        function formatCurrency(val) {
-            const num = isNaN(val) || !isFinite(val) ? 0 : val;
-            return num.toLocaleString('ru-RU', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }) + ' €';
-        }
-
-        function formatPercent(val) {
-            const num = isNaN(val) || !isFinite(val) ? 0 : val;
-            return num.toFixed(1) + '%';
-        }
-
-        function calculateFromBruto(bruto) {
-            bruto = Math.max(0, bruto);
-
-            const pension = round2(bruto * (state.pensionRate / 100));
-            const empUnemp = state.hasEmpUnemp ? round2(bruto * activeTaxRates.empUnemp) : 0;
-
-            let maxTaxFree = state.useTaxFree ? Math.max(0, state.taxFreeAmount) : 0;
-
-            if (state.useTaxFree && activeTaxRates.regressiveTaxFree && state.taxFreeAmount === 654) {
-                if (bruto <= 1200) {
-                    maxTaxFree = 654;
-                } else if (bruto >= 2100) {
-                    maxTaxFree = 0;
-                } else {
-                    maxTaxFree = Math.max(0, round2(654 - (654 / 900) * (bruto - 1200)));
-                }
-            }
-
-            const taxableBeforeAllowance = Math.max(0, bruto - pension - empUnemp);
-            const appliedTaxFree = Math.min(maxTaxFree, taxableBeforeAllowance);
-            const taxableIncome = Math.max(0, taxableBeforeAllowance - appliedTaxFree);
-            const incomeTax = round2(taxableIncome * activeTaxRates.incomeTax);
-
-            const neto = round2(bruto - pension - empUnemp - incomeTax);
-
-            let socialBase = bruto;
-            let minSocialApplied = false;
-            if (state.useMinSocial && bruto > 0 && bruto < activeTaxRates.minSocialBase) {
-                socialBase = activeTaxRates.minSocialBase;
-                minSocialApplied = true;
-            }
-            const socialTax = round2(socialBase * activeTaxRates.socialTax);
-            const erUnemp = state.hasErUnemp ? round2(bruto * activeTaxRates.erUnemp) : 0;
-            const fund = round2(bruto + socialTax + erUnemp);
-
-            return {
-                fund,
-                socialTax,
-                minSocialApplied,
-                erUnemp,
-                bruto,
-                pension,
-                empUnemp,
-                appliedTaxFree,
-                incomeTax,
-                neto
-            };
-        }
-
-        function solveBrutoFromNeto(targetNeto) {
-            if (targetNeto <= 0) return 0;
-            let low = targetNeto;
-            let high = targetNeto * 2.2 + 1000;
-
-            for (let i = 0; i < 60; i++) {
-                const mid = (low + high) / 2;
-                const res = calculateFromBruto(mid);
-                if (res.neto < targetNeto) {
-                    low = mid;
-                } else {
-                    high = mid;
-                }
-            }
-            return round2((low + high) / 2);
-        }
-
-        function solveBrutoFromFund(targetFund) {
-            if (targetFund <= 0) return 0;
-            const erUnempRate = state.hasErUnemp ? activeTaxRates.erUnemp : 0;
-            const minSocialTaxAmount = round2(activeTaxRates.minSocialBase * activeTaxRates.socialTax);
-
-            if (state.useMinSocial) {
-                const brutoWithMinSocial = (targetFund - minSocialTaxAmount) / (1 + erUnempRate);
-                if (brutoWithMinSocial <= 0) return 0;
-                if (brutoWithMinSocial < activeTaxRates.minSocialBase) {
-                    return round2(brutoWithMinSocial);
-                }
-            }
-
-            const totalEmployerMultiplier = 1 + activeTaxRates.socialTax + erUnempRate;
-            return round2(targetFund / totalEmployerMultiplier);
-        }
-
-        // =========================================================================
-        // 6. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА И ВИЗУАЛИЗАЦИИ
-        // =========================================================================
-        let lastResult = null;
-
-        function recalculate() {
-            let bruto = 0;
-            if (state.mode === 'bruto') {
-                bruto = state.amount;
-            } else if (state.mode === 'neto') {
-                bruto = solveBrutoFromNeto(state.amount);
-            } else if (state.mode === 'fund') {
-                bruto = solveBrutoFromFund(state.amount);
-            }
-
-            const res = calculateFromBruto(bruto);
-            lastResult = res;
-
-            document.getElementById('hero-neto').textContent = formatCurrency(res.neto);
-            document.getElementById('hero-bruto').textContent = formatCurrency(res.bruto);
-            document.getElementById('hero-fund').textContent = formatCurrency(res.fund);
-
-            const f = res.fund > 0 ? res.fund : 1;
-            const pctNeto = res.fund > 0 ? (res.neto / f) * 100 : 0;
-            const pctPension = res.fund > 0 ? (res.pension / f) * 100 : 0;
-            const totalTaxesEur = round2(res.socialTax + res.erUnemp + res.empUnemp + res.incomeTax);
-            const pctTaxes = res.fund > 0 ? Math.max(0, 100 - pctNeto - pctPension) : 0;
-
-            document.getElementById('neto-share-badge').textContent = `${pctNeto.toFixed(1)}% от фонда`;
-
-            document.getElementById('res-fund').textContent = formatCurrency(res.fund);
-            document.getElementById('res-social').textContent = formatCurrency(res.socialTax);
-            document.getElementById('pct-social').textContent = formatPercent((res.socialTax / f) * 100);
-
-            const minSocialBadge = document.getElementById('min-social-badge');
-            if (res.minSocialApplied) {
-                minSocialBadge.classList.remove('hidden');
-            } else {
-                minSocialBadge.classList.add('hidden');
-            }
-
-            document.getElementById('res-er-unemp').textContent = formatCurrency(res.erUnemp);
-            document.getElementById('pct-er-unemp').textContent = formatPercent((res.erUnemp / f) * 100);
-
-            document.getElementById('res-bruto').textContent = formatCurrency(res.bruto);
-            document.getElementById('pct-bruto').textContent = formatPercent((res.bruto / f) * 100);
-
-            document.getElementById('label-pension').textContent = `Накопительная пенсия II ст. (${state.pensionRate}%)`;
-            document.getElementById('res-pension').textContent = formatCurrency(res.pension);
-            document.getElementById('pct-pension').textContent = formatPercent(pctPension);
-
-            document.getElementById('res-emp-unemp').textContent = formatCurrency(res.empUnemp);
-            document.getElementById('pct-emp-unemp').textContent = formatPercent((res.empUnemp / f) * 100);
-
-            document.getElementById('res-income-tax').textContent = formatCurrency(res.incomeTax);
-            document.getElementById('pct-income-tax').textContent = formatPercent((res.incomeTax / f) * 100);
-            document.getElementById('applied-taxfree-note').textContent = state.useTaxFree
-                ? `применен необлаг. минимум: ${formatCurrency(res.appliedTaxFree)}`
-                : 'необлагаемый минимум не применяется';
-
-            document.getElementById('res-neto').textContent = formatCurrency(res.neto);
-            document.getElementById('pct-neto').textContent = formatPercent(pctNeto);
-
-            updateCharts(res.neto, pctNeto, res.pension, pctPension, totalTaxesEur, pctTaxes);
-        }
-
-        function updateCharts(netoEur, pctNeto, pensionEur, pctPension, taxesEur, pctTaxes) {
-            const radius = 38;
-            const circumference = 2 * Math.PI * radius;
-
-            const lenNeto = (pctNeto / 100) * circumference;
-            const lenPension = (pctPension / 100) * circumference;
-            const lenTaxes = (pctTaxes / 100) * circumference;
-
-            const segNeto = document.getElementById('chart-neto');
-            const segPension = document.getElementById('chart-pension');
-            const segTaxes = document.getElementById('chart-taxes');
-
-            segNeto.setAttribute('stroke-dasharray', `${lenNeto} ${circumference}`);
-            segNeto.setAttribute('stroke-dashoffset', '0');
-
-            segPension.setAttribute('stroke-dasharray', `${lenPension} ${circumference}`);
-            segPension.setAttribute('stroke-dashoffset', `${-lenNeto}`);
-
-            segTaxes.setAttribute('stroke-dasharray', `${lenTaxes} ${circumference}`);
-            segTaxes.setAttribute('stroke-dashoffset', `${-(lenNeto + lenPension)}`);
-
-            document.getElementById('chart-center-pct').textContent = `${pctNeto.toFixed(1)}%`;
-
-            document.getElementById('leg-neto-eur').textContent = formatCurrency(netoEur);
-            document.getElementById('leg-neto-pct').textContent = `(${pctNeto.toFixed(1)}%)`;
-
-            document.getElementById('leg-pension-eur').textContent = formatCurrency(pensionEur);
-            document.getElementById('leg-pension-pct').textContent = `(${pctPension.toFixed(1)}%)`;
-
-            document.getElementById('leg-taxes-eur').textContent = formatCurrency(taxesEur);
-            document.getElementById('leg-taxes-pct').textContent = `(${pctTaxes.toFixed(1)}%)`;
-
-            document.getElementById('bar-neto').style.width = `${pctNeto}%`;
-            document.getElementById('bar-pension').style.width = `${pctPension}%`;
-            document.getElementById('bar-taxes').style.width = `${pctTaxes}%`;
-        }
-
-        // =========================================================================
-        // 7. ОБРАБОТЧИКИ СОБЫТИЙ ИНТЕРФЕЙСА
-        // =========================================================================
-        function setMode(newMode) {
-            state.mode = newMode;
-            const tabs = {
-                bruto: document.getElementById('tab-bruto'),
-                neto: document.getElementById('tab-neto'),
-                fund: document.getElementById('tab-fund')
-            };
-
-            Object.keys(tabs).forEach(key => {
-                const btn = tabs[key];
-                if (key === newMode) {
-                    btn.className = 'mode-btn py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 bg-white text-brand-700 shadow-sm cursor-pointer';
-                    btn.setAttribute('aria-selected', 'true');
-                } else {
-                    btn.className = 'mode-btn py-2.5 px-2 sm:px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-200 text-slate-600 hover:text-slate-900 cursor-pointer';
-                    btn.setAttribute('aria-selected', 'false');
                 }
             });
 
-            const inputLabel = document.getElementById('input-label');
-            const modeHint = document.getElementById('mode-hint');
-
-            if (newMode === 'bruto') {
-                inputLabel.textContent = 'Брутто-зарплата (Brutopalk), € / мес';
-                modeHint.textContent = 'Автоматически подставлено из выбранного листа';
-            } else if (newMode === 'neto') {
-                inputLabel.textContent = 'Нетто-зарплата (Netopalk), € / мес';
-                modeHint.textContent = 'Сумма к получению на банковский счет';
+            if (parsedItems.length > 0) {
+                sheetMonthsData = parsedItems;
+                renderSheetMonthsDropdown();
+                selectSheetMonth(parsedItems[parsedItems.length - 1].id, false);
+                showToast('Строки применены');
             } else {
-                inputLabel.textContent = 'Общий фонд зарплаты (Palgafond), € / мес';
-                modeHint.textContent = 'Полные затраты работодателя';
+                showToast('Не найдено строк формата «Месяц — Сумма»');
             }
+        }
 
+        async function syncFromGoogleSheetUrl(manualTrigger = false) {
+            const rawUrl = (document.getElementById('sheet-url-input')?.value || '').trim();
+            if (!rawUrl) return;
+            try {
+                const resp = await fetch(rawUrl);
+                if (!resp.ok) throw new Error('HTTP');
+                const contentType = resp.headers.get('content-type') || '';
+                if (contentType.includes('application/json')) {
+                    const data = await resp.json();
+                    const arr = Array.isArray(data) ? data : (data.months || []);
+                    const valid = arr
+                        .filter(row => !isHeaderOrSummaryLabel(row.label || row.name || ''))
+                        .map((row, idx) => {
+                            const label = String(row.label || row.name || `Лист ${idx + 1}`);
+                            const p = parsePeriodFromLabel(label);
+                            return {
+                                id: row.id || 's_' + idx,
+                                label,
+                                year: Number(row.year) || p.year,
+                                monthNum: Number(row.monthNum) || p.monthNum,
+                                monthName: row.monthName || p.monthName,
+                                bruto: parseFloat(String(row.bruto || 0).replace(',', '.')) || 0
+                            };
+                        });
+                    if (valid.length > 0) {
+                        sheetMonthsData = valid;
+                        renderSheetMonthsDropdown();
+                        selectSheetMonth(valid[valid.length - 1].id, !manualTrigger);
+                        if (manualTrigger) showToast('Данные загружены из таблицы');
+                    }
+                } else if (manualTrigger) {
+                    showToast('Подключите Web App URL из вкладки «Авто-скрипт Таблицы»');
+                }
+            } catch (e) {
+                if (manualTrigger) showToast('Проверьте доступ к Web App URL таблицы');
+            }
+        }
+
+        async function syncRatesFromKalkulaator(manualTrigger = false) {
+            const spinner = document.getElementById('sync-kalk-spinner');
+            const statusEl = document.getElementById('kalkulaator-last-checked');
+            if (spinner) spinner.classList.add('animate-spin');
+            try {
+                applyTaxProfileForYear(state.activeYear, true);
+            } finally {
+                if (spinner) spinner.classList.remove('animate-spin');
+                const t = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+                if (statusEl) statusEl.textContent = `Последняя проверка kalkulaator.ee: ${t}`;
+                if (manualTrigger) showToast(`Проверено для ${state.activeYear} года`);
+            }
+        }
+
+        function setMode(m) {
+            state.mode = m;
+            ['bruto', 'neto', 'fund'].forEach(k => {
+                const btn = document.getElementById('tab-' + k);
+                if (!btn) return;
+                btn.className = k === m
+                    ? 'mode-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold bg-white text-brand-700 shadow-sm cursor-pointer'
+                    : 'mode-btn py-2.5 px-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 cursor-pointer';
+            });
+            document.getElementById('input-label').textContent =
+                m === 'bruto' ? 'Брутто-зарплата (Brutopalk), € / мес' :
+                m === 'neto' ? 'Нетто-зарплата (Netopalk), € / мес' : 'Фонд зарплаты (Palgafond), € / мес';
             recalculate();
         }
 
         function setAmount(val) {
-            state.amount = val;
-            document.getElementById('salary-input').value = val;
-            updatePresetHighlight(val);
+            state.amount = Math.max(0, Number(val) || 0);
+            const inp = document.getElementById('salary-input');
+            if (inp) inp.value = state.amount.toFixed(2);
             recalculate();
-        }
-
-        function updatePresetHighlight(val) {
-            const buttons = document.querySelectorAll('.preset-btn');
-            buttons.forEach(btn => {
-                const btnVal = parseInt(btn.textContent.replace(/\s|€/g, ''), 10);
-                if (btnVal === val) {
-                    btn.className = 'preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200 transition-colors cursor-pointer';
-                } else {
-                    btn.className = 'preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 hover:bg-brand-50 hover:text-brand-700 text-slate-700 border border-transparent hover:border-brand-200 transition-colors cursor-pointer';
-                }
-            });
         }
 
         function applyStandardTaxFreeForYear() {
-            setTaxFree(activeTaxRates.defaultTaxFree);
-        }
-
-        function applyPensionTaxFreeForYear() {
-            setTaxFree(activeTaxRates.pensionerTaxFree);
-        }
-
-        function setTaxFree(val) {
             state.useTaxFree = true;
-            state.taxFreeAmount = val;
+            state.taxFreeAmount = activeTaxRates.defaultTaxFree;
             document.getElementById('use-tax-free').checked = true;
-            const input = document.getElementById('tax-free-amount');
-            input.value = val;
-            input.disabled = false;
-            document.getElementById('tax-free-input-wrapper').classList.remove('opacity-50');
+            document.getElementById('tax-free-amount').value = activeTaxRates.defaultTaxFree;
             recalculate();
         }
 
-        function setPensionRate(rate) {
-            state.pensionRate = rate;
-            document.querySelectorAll('.pension-btn').forEach(btn => {
-                const btnRate = parseInt(btn.getAttribute('data-rate'), 10);
-                if (btnRate === rate) {
-                    btn.className = 'pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white shadow-xs transition-colors cursor-pointer';
-                } else {
-                    btn.className = 'pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer';
-                }
+        function applyPensionTaxFreeForYear() {
+            state.useTaxFree = true;
+            state.taxFreeAmount = activeTaxRates.pensionerTaxFree;
+            document.getElementById('use-tax-free').checked = true;
+            document.getElementById('tax-free-amount').value = activeTaxRates.pensionerTaxFree;
+            recalculate();
+        }
+
+        function setPensionRate(r) {
+            state.pensionRate = r;
+            document.querySelectorAll('.pension-btn').forEach(b => {
+                const active = Number(b.getAttribute('data-rate')) === r;
+                b.className = active
+                    ? 'pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white cursor-pointer'
+                    : 'pension-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer';
             });
             recalculate();
         }
 
-        function resetDefaults() {
-            state.yearMode = 'auto';
-            document.getElementById('tax-year-select').value = 'auto';
-            state.useTaxFree = true;
-            state.pensionRate = 2;
-            state.hasEmpUnemp = true;
-            state.hasErUnemp = true;
-            state.useMinSocial = false;
-
-            document.getElementById('use-tax-free').checked = true;
-            document.getElementById('tax-free-amount').disabled = false;
-            document.getElementById('tax-free-input-wrapper').classList.remove('opacity-50');
-            document.getElementById('emp-unemp').checked = true;
-            document.getElementById('er-unemp').checked = true;
-            document.getElementById('min-social-tax').checked = false;
-
-            setPensionRate(2);
-            autoSelectCurrentMonthFromSystem();
-            showToast('Настройки сброшены и синхронизированы с текущим периодом');
+        function calcFromBruto(bruto) {
+            const b = Math.max(0, bruto);
+            const pension = round2(b * (state.pensionRate / 100));
+            const empUnemp = state.hasEmpUnemp ? round2(b * activeTaxRates.empUnemp) : 0;
+            const maxTf = state.useTaxFree ? Math.max(0, state.taxFreeAmount) : 0;
+            const baseAfterDed = Math.max(0, b - pension - empUnemp);
+            const appliedTf = Math.min(maxTf, baseAfterDed);
+            const taxable = Math.max(0, baseAfterDed - appliedTf);
+            const incomeTax = round2(taxable * activeTaxRates.incomeTax);
+            const neto = round2(b - pension - empUnemp - incomeTax);
+            const socialTax = round2(b * activeTaxRates.socialTax);
+            const erUnemp = state.hasErUnemp ? round2(b * activeTaxRates.erUnemp) : 0;
+            const fund = round2(b + socialTax + erUnemp);
+            return { fund, socialTax, erUnemp, bruto: b, pension, empUnemp, appliedTf, incomeTax, neto };
         }
 
-        function copySummary() {
-            if (!lastResult) return;
-            const r = lastResult;
-            const selected = sheetMonthsData.find(m => m.id === state.selectedMonthId);
-            const titleLine = selected
-                ? `Расчет зарплаты — ${selected.label} (${state.activeMonthName} ${state.activeYear}, Эстония):`
-                : `Расчет зарплаты (Эстония, ${state.activeYear} год):`;
+        function recalculate() {
+            try {
+                let bruto = state.amount;
+                if (state.mode === 'neto') {
+                    let lo = 0, hi = state.amount * 2.5 + 1000;
+                    for (let i = 0; i < 50; i++) {
+                        const mid = (lo + hi) / 2;
+                        if (calcFromBruto(mid).neto < state.amount) lo = mid; else hi = mid;
+                    }
+                    bruto = round2((lo + hi) / 2);
+                } else if (state.mode === 'fund') {
+                    const mult = 1 + activeTaxRates.socialTax + (state.hasErUnemp ? activeTaxRates.erUnemp : 0);
+                    bruto = round2(state.amount / mult);
+                }
 
-            const summaryText = [
-                titleLine,
-                `• Общий фонд зарплаты (Palgafond): ${formatCurrency(r.fund)}`,
-                `• Социальный налог: ${formatCurrency(r.socialTax)}`,
-                `• Страховка от безработицы работодателя: ${formatCurrency(r.erUnemp)}`,
-                `• Брутто-зарплата (Brutopalk): ${formatCurrency(r.bruto)}`,
-                `• Накопительная пенсия II ст. (${state.pensionRate}%): ${formatCurrency(r.pension)}`,
-                `• Страховка от безработицы работника: ${formatCurrency(r.empUnemp)}`,
-                `• Подоходный налог (необлаг. мин. ${formatCurrency(r.appliedTaxFree)}): ${formatCurrency(r.incomeTax)}`,
-                `• Нетто-зарплата на руки (Netopalk): ${formatCurrency(r.neto)}`
-            ].join('\n');
+                const r = calcFromBruto(bruto);
+                document.getElementById('hero-neto').textContent = formatCurrency(r.neto);
+                document.getElementById('hero-bruto').textContent = formatCurrency(r.bruto);
+                document.getElementById('hero-fund').textContent = formatCurrency(r.fund);
+                document.getElementById('neto-share-badge').textContent = r.fund > 0 ? `${((r.neto / r.fund) * 100).toFixed(1)}% от фонда` : '0% от фонда';
 
-            copyTextToClipboard(summaryText, 'Сводка расчета скопирована в буфер обмена');
+                document.getElementById('res-fund').textContent = formatCurrency(r.fund);
+                document.getElementById('res-social').textContent = formatCurrency(r.socialTax);
+                document.getElementById('res-er-unemp').textContent = formatCurrency(r.erUnemp);
+                document.getElementById('res-bruto').textContent = formatCurrency(r.bruto);
+                document.getElementById('label-pension').textContent = `Пенсия II ст. (${state.pensionRate}%)`;
+                document.getElementById('res-pension').textContent = formatCurrency(r.pension);
+                document.getElementById('res-emp-unemp').textContent = formatCurrency(r.empUnemp);
+                document.getElementById('res-income-tax').textContent = formatCurrency(r.incomeTax);
+                document.getElementById('applied-taxfree-note').textContent = `необлаг. минимум: ${formatCurrency(r.appliedTf)}`;
+                document.getElementById('res-neto').textContent = formatCurrency(r.neto);
+            } catch (err) {
+                showToast('Ошибка при расчёте');
+            }
+        }
+
+        function switchMainView(view) {
+            document.getElementById('view-calculator').classList.toggle('hidden', view !== 'calculator');
+            document.getElementById('view-integration').classList.toggle('hidden', view !== 'integration');
+        }
+
+        function copyAppsScriptCode() {
+            const ta = document.createElement('textarea');
+            ta.value = document.getElementById('apps-script-code').textContent;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Чистый код Код.gs скопирован');
         }
 
         let toastTimer = null;
         function showToast(msg) {
-            const toast = document.getElementById('toast');
+            const el = document.getElementById('toast');
             document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('hidden');
+            el.classList.remove('hidden');
             clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3200);
+            toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
         }
 
-        // =========================================================================
-        // 8. АВТОМАТИЧЕСКАЯ ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
-        // =========================================================================
         document.addEventListener('DOMContentLoaded', () => {
-            const savedUrl = localStorage.getItem('work2_sheet_url');
-            if (savedUrl) {
-                document.getElementById('sheet-url-input').value = savedUrl;
-            }
-
-            try {
-                const cachedSync = JSON.parse(localStorage.getItem('kalkulaator_last_sync') || 'null');
-                if (cachedSync && cachedSync.profiles) {
-                    Object.assign(ESTONIA_TAX_PROFILES, cachedSync.profiles);
-                }
-            } catch (e) {}
-
             renderSheetMonthsDropdown();
-            autoSelectCurrentMonthFromSystem();
+            selectSheetMonth('jan27', true);
 
-            const salaryInput = document.getElementById('salary-input');
-            salaryInput.addEventListener('input', (e) => {
-                const val = parseFloat(e.target.value);
-                state.amount = isNaN(val) || val < 0 ? 0 : val;
-                state.selectedMonthId = 'custom';
-                const select = document.getElementById('sheet-month-select');
-                if (select) select.value = 'custom';
-                updatePresetHighlight(state.amount);
+            document.getElementById('salary-input').addEventListener('input', (e) => {
+                state.amount = Math.max(0, parseFloat(e.target.value) || 0);
                 recalculate();
             });
-
-            const useTaxFreeCheckbox = document.getElementById('use-tax-free');
-            const taxFreeAmountInput = document.getElementById('tax-free-amount');
-            const taxFreeWrapper = document.getElementById('tax-free-input-wrapper');
-
-            useTaxFreeCheckbox.addEventListener('change', (e) => {
+            document.getElementById('use-tax-free').addEventListener('change', (e) => {
                 state.useTaxFree = e.target.checked;
-                taxFreeAmountInput.disabled = !state.useTaxFree;
-                if (state.useTaxFree) {
-                    taxFreeWrapper.classList.remove('opacity-50');
-                } else {
-                    taxFreeWrapper.classList.add('opacity-50');
-                }
                 recalculate();
             });
-
-            taxFreeAmountInput.addEventListener('input', (e) => {
-                let val = parseFloat(e.target.value);
-                if (isNaN(val) || val < 0) val = 0;
-                if (val > 1200) val = 1200;
-                state.taxFreeAmount = val;
+            document.getElementById('tax-free-amount').addEventListener('input', (e) => {
+                state.taxFreeAmount = Math.max(0, parseFloat(e.target.value) || 0);
                 recalculate();
             });
-
             document.getElementById('emp-unemp').addEventListener('change', (e) => {
                 state.hasEmpUnemp = e.target.checked;
                 recalculate();
             });
-
             document.getElementById('er-unemp').addEventListener('change', (e) => {
                 state.hasErUnemp = e.target.checked;
                 recalculate();
             });
 
-            document.getElementById('min-social-tax').addEventListener('change', (e) => {
-                state.useMinSocial = e.target.checked;
-                recalculate();
-            });
-
             syncRatesFromKalkulaator(false);
-            if (savedUrl && savedUrl.includes('script.google.com/macros/s/')) {
-                syncFromGoogleSheetUrl(false);
-            }
         });
     </script>
 </body>
