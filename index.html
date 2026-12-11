@@ -493,8 +493,17 @@ function doGet(e) {
     });
   }
 
+  var payload = JSON.stringify({ ok: true, months: months });
+  var cb = e && e.parameter && e.parameter.callback;
+  if (cb) {
+    var safeCb = String(cb).replace(/[^a-zA-Z0-9_$.]/g, '');
+    return ContentService
+      .createTextOutput(safeCb + '(' + payload + ');')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+
   return ContentService
-    .createTextOutput(JSON.stringify({ ok: true, months: months }))
+    .createTextOutput(payload)
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -520,14 +529,52 @@ function parsePeriod_(title) {
   return { year: year, monthNum: monthNum, monthName: monthName };
 }
 
+function parseNum_(val) {
+  if (typeof val === 'number') return isFinite(val) ? val : 0;
+  var cleaned = String(val || '').replace(/\s|€|EUR/gi, '').replace(',', '.');
+  var n = parseFloat(cleaned);
+  return isFinite(n) ? n : 0;
+}
+
 function findBruto_(sheet) {
   var vals = sheet.getDataRange().getValues();
+  var colAF = 31; // Столбец AF (A=0 ... Z=25, AA=26 ... AF=31)
+
+  // 1. Ищем ячейку «Общая Сумма» в столбце AF и берём значение строкой ниже
   for (var r = 0; r < vals.length; r++) {
-    for (var c = 0; c < vals[r].length; c++) {
-      var txt = String(vals[r][c]).toLowerCase();
-      if (txt.indexOf('общая сумма') !== -1 || txt.indexOf('с премией') !== -1 || txt.indexOf('итого') !== -1) {
+    if (vals[r].length > colAF) {
+      var headAF = String(vals[r][colAF] || '').toLowerCase().trim();
+      if (headAF.indexOf('общая сумма') !== -1) {
+        for (var dr = 1; dr <= 3; dr++) {
+          if (r + dr < vals.length) {
+            var numBelow = parseNum_(vals[r + dr][colAF]);
+            if (numBelow > 0) return numBelow;
+          }
+        }
+      }
+    }
+  }
+
+  // 2. Если шапка в другом месте — берём первое положительное число в столбце AF
+  for (var r2 = 0; r2 < vals.length; r2++) {
+    if (vals[r2].length > colAF) {
+      var numAF = parseNum_(vals[r2][colAF]);
+      if (numAF > 0) return numAF;
+    }
+  }
+
+  // 3. Резервный поиск по надписи «общая сумма» в любой ячейке листа
+  for (var r3 = 0; r3 < vals.length; r3++) {
+    for (var c = 0; c < vals[r3].length; c++) {
+      var txt = String(vals[r3][c] || '').toLowerCase();
+      if (txt.indexOf('общая сумма') !== -1) {
+        if (r3 + 1 < vals.length) {
+          var belowAny = parseNum_(vals[r3 + 1][c]);
+          if (belowAny > 0) return belowAny;
+        }
         for (var dc = 1; dc <= 3; dc++) {
-          if (typeof vals[r][c + dc] === 'number' && vals[r][c + dc] > 0) return vals[r][c + dc];
+          var rightAny = parseNum_(vals[r3][c + dc]);
+          if (rightAny > 0) return rightAny;
         }
       }
     }
